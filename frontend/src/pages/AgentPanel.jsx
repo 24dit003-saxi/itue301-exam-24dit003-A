@@ -119,7 +119,7 @@ export default function AgentPanel() {
                 <div
                   key={hub._id}
                   className="card"
-                  style={{ padding: '1.15rem', background: '#071330' }}
+                  style={{ padding: '1.15rem', background: 'rgba(13, 32, 74, 0.75)' }}
                 >
                   <div style={{ fontWeight: 700, fontSize: '1.02rem' }}>{hub.name}</div>
                   <div style={{ fontSize: '0.86rem', color: 'var(--ink-muted)', marginBottom: '0.85rem' }}>
@@ -166,7 +166,7 @@ export default function AgentPanel() {
                     <div
                       key={parcel._id}
                       className="card"
-                      style={{ padding: '1.15rem', background: '#071330' }}
+                      style={{ padding: '1.15rem', background: 'rgba(13, 32, 74, 0.75)' }}
                     >
                       <div className="tracking-id">{parcel.trackingId}</div>
                       <div style={{ fontSize: '0.88rem', color: 'var(--ink-muted)', margin: '0.35rem 0 0.85rem' }}>
