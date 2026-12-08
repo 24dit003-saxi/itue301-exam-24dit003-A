@@ -5,6 +5,7 @@ import ParcelCard from '../components/ParcelCard';
 import { useAuth } from '../context/AuthContext';
 
 const STATUS_OPTIONS = ['All', 'booked', 'in-transit', 'out-for-delivery', 'delivered', 'cancelled'];
+const ACTIVE_STATUSES = ['booked', 'in-transit', 'out-for-delivery'];
 
 export default function MyParcelsPage() {
   const { token, logout } = useAuth();
@@ -14,6 +15,7 @@ export default function MyParcelsPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [statusFilter, setStatusFilter] = useState('All');
+  const [statTab, setStatTab] = useState('total');
 
   useEffect(() => {
     let active = true;
@@ -87,15 +89,36 @@ export default function MyParcelsPage() {
     }
   }
 
+  function handleDropdownChange(value) {
+    setStatusFilter(value);
+    if (value === 'All') setStatTab('total');
+    else if (value === 'delivered') setStatTab('delivered');
+    else setStatTab('custom');
+  }
+
+  function handleStatClick(tab) {
+    setStatTab(tab);
+    if (tab === 'total') setStatusFilter('All');
+    else if (tab === 'delivered') setStatusFilter('delivered');
+    else if (tab === 'active') setStatusFilter('All');
+    else if (tab === 'spend') setStatusFilter('All');
+  }
+
   // Derive filtered array and summary metrics at render time while keeping full array in state
-  const filteredParcels =
+  let filteredParcels =
     statusFilter === 'All'
       ? parcels
       : parcels.filter((parcel) => parcel.status === statusFilter);
 
-  const activeCount = parcels.filter((p) =>
-    ['booked', 'in-transit', 'out-for-delivery'].includes(p.status)
-  ).length;
+  if (statTab === 'active') {
+    filteredParcels = parcels.filter((parcel) => ACTIVE_STATUSES.includes(parcel.status));
+  } else if (statTab === 'spend') {
+    filteredParcels = [...parcels]
+      .filter((parcel) => parcel.status !== 'cancelled')
+      .sort((a, b) => (b.charge || 0) - (a.charge || 0));
+  }
+
+  const activeCount = parcels.filter((p) => ACTIVE_STATUSES.includes(p.status)).length;
   const deliveredCount = parcels.filter((p) => p.status === 'delivered').length;
   const totalSpend = parcels
     .filter((p) => p.status !== 'cancelled')
@@ -111,12 +134,12 @@ export default function MyParcelsPage() {
           </span>
           <h1 className="page-title">My Parcels</h1>
           <p className="page-subtitle">
-            Watch your shipments travel from hub to doorstep, or filter by delivery status.
+            Click any summary card or use the filter dropdown to view specific shipments.
           </p>
         </div>
 
         <div className="filter-bar">
-          <label htmlFor="statusFilter" style={{ fontSize: '0.86rem', fontWeight: 700, color: 'var(--ink-secondary)' }}>
+          <label htmlFor="statusFilter" style={{ fontSize: '0.86rem', fontWeight: 700, color: 'var(--ink-soft)' }}>
             Status Filter:
           </label>
           <select
@@ -124,7 +147,7 @@ export default function MyParcelsPage() {
             className="select"
             style={{ width: 'auto', minWidth: '175px' }}
             value={statusFilter}
-            onChange={(e) => setStatusFilter(e.target.value)}
+            onChange={(e) => handleDropdownChange(e.target.value)}
           >
             {STATUS_OPTIONS.map((option) => (
               <option key={option} value={option}>
@@ -139,8 +162,14 @@ export default function MyParcelsPage() {
       </div>
 
       {!loading && parcels.length > 0 && (
-        <div className="stats-strip">
-          <div className="stat-card">
+        <div className="stats-strip" role="tablist" aria-label="Parcel view filters">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={statTab === 'total'}
+            className={`stat-card ${statTab === 'total' ? 'active' : ''}`}
+            onClick={() => handleStatClick('total')}
+          >
             <div>
               <span className="stat-label">Total Parcels</span>
               <span className="stat-value">{parcels.length}</span>
@@ -151,8 +180,15 @@ export default function MyParcelsPage() {
                 <path d="m3.3 7 8.7 5 8.7-5M12 22V12" />
               </svg>
             </span>
-          </div>
-          <div className="stat-card">
+          </button>
+
+          <button
+            type="button"
+            role="tab"
+            aria-selected={statTab === 'active'}
+            className={`stat-card ${statTab === 'active' ? 'active' : ''}`}
+            onClick={() => handleStatClick('active')}
+          >
             <div>
               <span className="stat-label">On The Way</span>
               <span className="stat-value" style={{ color: '#fdba74' }}>
@@ -168,8 +204,15 @@ export default function MyParcelsPage() {
                 <circle cx="7" cy="18" r="2" />
               </svg>
             </span>
-          </div>
-          <div className="stat-card">
+          </button>
+
+          <button
+            type="button"
+            role="tab"
+            aria-selected={statTab === 'delivered'}
+            className={`stat-card ${statTab === 'delivered' ? 'active' : ''}`}
+            onClick={() => handleStatClick('delivered')}
+          >
             <div>
               <span className="stat-label">Delivered</span>
               <span className="stat-value" style={{ color: '#86efac' }}>
@@ -182,8 +225,15 @@ export default function MyParcelsPage() {
                 <path d="m9 11 3 3L22 4" />
               </svg>
             </span>
-          </div>
-          <div className="stat-card">
+          </button>
+
+          <button
+            type="button"
+            role="tab"
+            aria-selected={statTab === 'spend'}
+            className={`stat-card ${statTab === 'spend' ? 'active' : ''}`}
+            onClick={() => handleStatClick('spend')}
+          >
             <div>
               <span className="stat-label">Total Spend</span>
               <span className="stat-value" style={{ color: '#9ae68f' }}>
@@ -195,7 +245,7 @@ export default function MyParcelsPage() {
                 <path d="M6 3h12M6 8h12M6 13l8.5 8M6 13h3a4 4 0 0 0 0-8" />
               </svg>
             </span>
-          </div>
+          </button>
         </div>
       )}
 
@@ -217,7 +267,7 @@ export default function MyParcelsPage() {
             height="68"
             viewBox="0 0 24 24"
             fill="none"
-            stroke="#0ea5e9"
+            stroke="#6ee7b7"
             strokeWidth="1.7"
             style={{ marginBottom: '0.85rem' }}
             aria-hidden="true"
@@ -229,9 +279,11 @@ export default function MyParcelsPage() {
             No parcels found
           </h2>
           <p>
-            {statusFilter === 'All'
-              ? 'You have not booked any parcels yet.'
-              : `No parcels currently match status "${statusFilter}".`}
+            {statTab === 'active'
+              ? 'No parcels are currently on the way.'
+              : statusFilter === 'All'
+                ? 'You have not booked any parcels yet.'
+                : `No parcels currently match status "${statusFilter}".`}
           </p>
           <Link to="/book" className="btn btn-primary" style={{ marginTop: '0.6rem' }}>
             Book Your First Parcel →

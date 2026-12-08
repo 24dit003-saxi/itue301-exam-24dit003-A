@@ -696,8 +696,12 @@ a {
 }
 
 .stat-card {
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  color: inherit;
   background: var(--surface-card);
-  border: 1px solid var(--cobalt-border);
+  border: 1.5px solid var(--cobalt-border);
   border-radius: 18px;
   padding: 1.05rem 1.2rem;
   box-shadow: var(--shadow-card);
@@ -705,12 +709,19 @@ a {
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  transition: transform 220ms var(--ease), border-color 220ms var(--ease);
+  cursor: pointer;
+  transition: transform 220ms var(--ease), border-color 220ms var(--ease), box-shadow 220ms var(--ease), background-color 220ms var(--ease);
 }
 
 .stat-card:hover {
   transform: translateY(-3px);
   border-color: var(--cobalt-border-hover);
+}
+
+.stat-card.active {
+  border-color: var(--volt);
+  background: rgba(110, 231, 183, 0.08);
+  box-shadow: 0 14px 28px -10px rgba(110, 231, 183, 0.25);
 }
 
 .stat-icon {

@@ -77,66 +77,65 @@ export default function LoginPage() {
           </p>
         </div>
 
-        {/* Parcel-Club Inspired Kraft Parcel + Volt-Lime Map Illustration */}
+        {/* Clean Isometric Route Arc Graphic (Origin Hub -> Parcel -> Delivered) */}
         <div className="hero-visual-stage" aria-hidden="true">
-          <svg viewBox="0 0 460 175" width="100%" height="175" fill="none">
-            {/* Subtle Map Grid Lines */}
-            <path d="M0 44 H460 M0 88 H460 M0 132 H460 M92 0 V175 M184 0 V175 M276 0 V175 M368 0 V175" stroke="rgba(147,197,253,0.09)" strokeWidth="1" />
+          <svg viewBox="0 0 440 150" width="100%" height="150" fill="none">
+            <defs>
+              <linearGradient id="proArc" x1="40" y1="106" x2="400" y2="106" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#60a5fa" />
+                <stop offset="50%" stopColor="#9ae68f" />
+                <stop offset="100%" stopColor="#6ee7b7" />
+              </linearGradient>
+              <linearGradient id="cubeTop" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stopColor="#9ae68f" />
+                <stop offset="100%" stopColor="#6ee7b7" />
+              </linearGradient>
+            </defs>
 
-            {/* Soft Mint-Sage Zigzag Delivery Path */}
+            <ellipse cx="220" cy="102" rx="165" ry="34" stroke="rgba(147,197,253,0.14)" strokeWidth="1" />
+
             <path
-              d="M36 128 L96 86 L152 104 L214 54"
-              stroke="#6ee7b7"
-              strokeWidth="3.2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeDasharray="7 6"
+              d="M44 106 C 130 24, 310 24, 396 106"
+              stroke="url(#proArc)"
+              strokeWidth="3"
+              strokeDasharray="6 6"
               className="dash-animate"
             />
-            <circle cx="36" cy="128" r="7" fill="#9ae68f" />
-            <circle cx="36" cy="128" r="13" stroke="#6ee7b7" strokeOpacity="0.35" strokeWidth="2" />
 
-            {/* Kraft Cardboard Box with Soft Mint-Sage Label */}
-            <g transform="translate(230, 22)">
-              <polygon points="62,0 130,22 68,46 0,24" fill="#eec995" stroke="#b98b4e" strokeWidth="1.4" />
-              <polygon points="0,24 68,46 68,112 0,90" fill="#d9aa6e" stroke="#a67942" strokeWidth="1.4" />
-              <polygon points="68,46 130,22 130,88 68,112" fill="#c79558" stroke="#996d38" strokeWidth="1.4" />
-              <polygon points="84,8 108,16 92,22 68,14" fill="#9ae68f" />
-              <text x="16" y="72" transform="skewY(18)" fill="#0e2968" fontFamily="Outfit, sans-serif" fontWeight="800" fontSize="13">
-                SWIFTPARCEL
-              </text>
-              <line x1="-18" y1="32" x2="-6" y2="38" stroke="#6ee7b7" strokeWidth="2.8" strokeLinecap="round" />
-              <line x1="-22" y1="52" x2="-8" y2="52" stroke="#6ee7b7" strokeWidth="2.8" strokeLinecap="round" />
-              <line x1="-16" y1="70" x2="-5" y2="64" stroke="#6ee7b7" strokeWidth="2.8" strokeLinecap="round" />
+            {/* Clean Centered Isometric Parcel Cube */}
+            <g transform="translate(188, 18)">
+              <polygon points="32,0 64,16 32,32 0,16" fill="url(#cubeTop)" />
+              <polygon points="0,16 32,32 32,68 0,52" fill="#2563eb" />
+              <polygon points="64,16 32,32 32,68 64,52" fill="#1e3a8a" />
+              <polygon points="24,4 40,12 19,23 3,15" fill="rgba(255,255,255,0.35)" />
             </g>
 
-            {/* Cream Pickup Code Mini Card (Right) */}
-            <g transform="translate(375, 22)">
-              <rect x="0" y="0" width="72" height="86" rx="10" fill="#fff8e6" stroke="#6ee7b7" strokeWidth="2" />
-              <rect x="14" y="12" width="44" height="44" rx="4" fill="#091534" fillOpacity="0.08" stroke="#091534" strokeWidth="1.5" />
-              <rect x="20" y="18" width="12" height="12" fill="#0e2968" />
-              <rect x="40" y="18" width="12" height="12" fill="#0e2968" />
-              <rect x="20" y="38" width="12" height="12" fill="#0e2968" />
-              <rect x="38" y="36" width="14" height="14" fill="#0e2968" />
-              <text x="36" y="74" textAnchor="middle" fill="#091534" fontFamily="JetBrains Mono, monospace" fontWeight="700" fontSize="11">
-                SP-7K3
-              </text>
-            </g>
+            <circle cx="44" cy="106" r="6.5" fill="#60a5fa" />
+            <circle cx="44" cy="106" r="13" stroke="#60a5fa" strokeOpacity="0.32" strokeWidth="2" />
+            <text x="16" y="136" fill="#bfdbfe" fontSize="10" fontFamily="JetBrains Mono, monospace" fontWeight="700">
+              ORIGIN HUB
+            </text>
+
+            <circle cx="396" cy="106" r="6.5" fill="#6ee7b7" />
+            <circle cx="396" cy="106" r="13" stroke="#6ee7b7" strokeOpacity="0.32" strokeWidth="2" />
+            <text x="342" y="136" fill="#a7f3d0" fontSize="10" fontFamily="JetBrains Mono, monospace" fontWeight="700">
+              DELIVERED
+            </text>
           </svg>
         </div>
 
         <div className="hero-metrics">
           <div className="hero-metric">
-            <strong>60s Cache</strong>
-            <span>In-Memory Hub Reads</span>
+            <strong>4 Regional Hubs</strong>
+            <span>City-to-City Dispatch</span>
           </div>
           <div className="hero-metric">
-            <strong>1.5× Tier</strong>
-            <span>Express Priority</span>
+            <strong>1.5× Express</strong>
+            <span>Priority Delivery Tier</span>
           </div>
           <div className="hero-metric">
-            <strong>JWT + RBAC</strong>
-            <span>Protected API</span>
+            <strong>Live Tracking</strong>
+            <span>Real-Time Updates</span>
           </div>
         </div>
       </div>
