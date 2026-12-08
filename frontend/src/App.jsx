@@ -2,7 +2,6 @@ import { Suspense, lazy } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import NavBar from './components/NavBar';
-import ParcelCursorFollower from './components/ParcelCursorFollower';
 import ProtectedRoute from './components/ProtectedRoute';
 import LoginPage from './pages/LoginPage';
 import BookParcelPage from './pages/BookParcelPage';
@@ -15,7 +14,6 @@ export default function App() {
     <AuthProvider>
       <BrowserRouter>
         <div className="app-shell">
-          <ParcelCursorFollower />
           <NavBar />
           <main className="main-content">
             <Routes>

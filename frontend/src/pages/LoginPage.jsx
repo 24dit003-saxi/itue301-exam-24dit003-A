@@ -63,105 +63,69 @@ export default function LoginPage() {
     <section className="auth-split">
       <div className="hero-showcase">
         <div>
-          <span className="hero-badge">
-            <span className="live-dot" aria-hidden="true" />
-            SWIFTPARCEL ADVENTURE EXPRESS
-          </span>
+          <span className="hero-badge">SWIFTPARCEL LOGISTICS PLATFORM</span>
 
           <h1 className="hero-title">
-            Send happy parcels, <span className="hero-gradient-text">zooming</span> hub to home!
+            Reliable courier booking & <span className="hero-gradient-text">real-time</span> hub tracking.
           </h1>
           <p className="hero-copy">
-            Move your cursor to fly a parcel! Book shipments across bright regional hubs, see
-            instant pricing, and watch every delivery step live.
+            Book shipments across operational regional hubs, view transparent pricing before
+            dispatch, and track every transit milestone seamlessly.
           </p>
         </div>
 
-        {/* Vibrant Playful Daytime Courier Illustration */}
         <div className="hero-visual-stage" aria-hidden="true">
-          <svg viewBox="0 0 460 185" width="100%" height="185" fill="none">
+          <svg viewBox="0 0 440 130" width="100%" height="130" fill="none">
             <defs>
-              <linearGradient id="skyBg" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#e0f2fe" />
-                <stop offset="100%" stopColor="#f0f9ff" />
+              <linearGradient id="proRoute" x1="36" y1="90" x2="404" y2="90" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#38bdf8" />
+                <stop offset="50%" stopColor="#60a5fa" />
+                <stop offset="100%" stopColor="#4ade80" />
               </linearGradient>
             </defs>
 
-            <rect width="460" height="185" rx="14" fill="url(#skyBg)" />
-
-            {/* Sun & Fluffy Clouds */}
-            <circle cx="408" cy="36" r="22" fill="#fde047" />
-            <circle cx="408" cy="36" r="30" fill="#fef08a" fillOpacity="0.45" />
-            <g className="cloud-float">
-              <ellipse cx="95" cy="36" rx="28" ry="12" fill="#ffffff" />
-              <circle cx="85" cy="30" r="12" fill="#ffffff" />
-              <circle cx="105" cy="31" r="10" fill="#ffffff" />
-            </g>
-            <g className="cloud-float">
-              <ellipse cx="268" cy="28" rx="22" ry="9" fill="#ffffff" />
-              <circle cx="262" cy="23" r="9" fill="#ffffff" />
-            </g>
-
-            {/* Mint Hills */}
-            <path d="M0 142 Q 115 102 240 140 T 460 132 L 460 185 L 0 185 Z" fill="#6ee7b7" />
-            <path d="M0 155 Q 150 125 320 154 T 460 148 L 460 185 L 0 185 Z" fill="#34d399" />
-
-            {/* Winding Road */}
-            <rect x="0" y="152" width="460" height="24" fill="#334155" />
-            <line x1="0" y1="164" x2="460" y2="164" stroke="#fde047" strokeWidth="3" strokeDasharray="14 10" className="dash-animate" />
-
-            {/* Origin Hub Warehouse (Left) */}
-            <g transform="translate(22, 82)">
-              <rect x="0" y="18" width="66" height="52" rx="6" fill="#2563eb" />
-              <polygon points="-4,18 33,0 70,18" fill="#ff6b35" />
-              <rect x="18" y="38" width="30" height="32" rx="4" fill="#dbeafe" />
-              <text x="33" y="31" textAnchor="middle" fill="#ffffff" fontSize="8.5" fontWeight="800">HUB</text>
-            </g>
-
-            {/* Flying Dashed Rainbow Route */}
             <path
-              d="M92 98 C 165 36, 295 36, 368 98"
-              stroke="#ec4899"
-              strokeWidth="3"
+              d="M36 90 C 125 22, 315 22, 404 90"
+              stroke="url(#proRoute)"
+              strokeWidth="2.8"
               strokeDasharray="6 6"
               className="dash-animate"
             />
 
-            {/* Cute Delivery Truck on the Road */}
-            <g transform="translate(185, 114)" className="truck-ride">
-              <rect x="0" y="6" width="58" height="32" rx="7" fill="#ff6b35" />
-              <path d="M58 14 H76 L84 24 V38 H58 V14 Z" fill="#fbbf24" />
-              <rect x="63" y="18" width="13" height="8" rx="2" fill="#e0f2fe" />
-              <rect x="10" y="13" width="38" height="16" rx="4" fill="#fff7ed" />
-              <text x="29" y="24" textAnchor="middle" fill="#ea580c" fontSize="8" fontWeight="800">SWIFT</text>
-              <circle cx="17" cy="40" r="8" fill="#0f172a" />
-              <circle cx="17" cy="40" r="3.5" fill="#e2e8f0" />
-              <circle cx="70" cy="40" r="8" fill="#0f172a" />
-              <circle cx="70" cy="40" r="3.5" fill="#e2e8f0" />
+            {/* Minimalist Isometric Parcel Box */}
+            <g transform="translate(192, 16)">
+              <polygon points="28,0 56,14 28,28 0,14" fill="#60a5fa" />
+              <polygon points="0,14 28,28 28,58 0,44" fill="#2563eb" />
+              <polygon points="56,14 28,28 28,58 56,44" fill="#1e40af" />
+              <polygon points="21,4 35,11 17,20 3,13" fill="rgba(255,255,255,0.28)" />
             </g>
 
-            {/* Destination Home (Right) */}
-            <g transform="translate(366, 86)">
-              <rect x="4" y="22" width="58" height="44" rx="6" fill="#fef3c7" stroke="#f59e0b" strokeWidth="2" />
-              <polygon points="-2,22 33,-2 68,22" fill="#ec4899" />
-              <rect x="24" y="40" width="18" height="26" rx="3" fill="#0ea5e9" />
-              <circle cx="38" cy="53" r="2" fill="#fde047" />
-            </g>
+            <circle cx="36" cy="90" r="6" fill="#38bdf8" />
+            <circle cx="36" cy="90" r="12" stroke="#38bdf8" strokeOpacity="0.3" strokeWidth="2" />
+            <text x="16" y="118" fill="#bae6fd" fontSize="9.5" fontFamily="JetBrains Mono, monospace" fontWeight="700">
+              ORIGIN HUB
+            </text>
+
+            <circle cx="404" cy="90" r="6" fill="#4ade80" />
+            <circle cx="404" cy="90" r="12" stroke="#4ade80" strokeOpacity="0.3" strokeWidth="2" />
+            <text x="352" y="118" fill="#bbf7d0" fontSize="9.5" fontFamily="JetBrains Mono, monospace" fontWeight="700">
+              DELIVERED
+            </text>
           </svg>
         </div>
 
         <div className="hero-metrics">
           <div className="hero-metric">
-            <strong>Super Fast</strong>
-            <span>60s Cached Hubs</span>
+            <strong>60s TTL</strong>
+            <span>Cached Hub Queries</span>
           </div>
           <div className="hero-metric">
-            <strong>1.5× Zoom</strong>
+            <strong>1.5× Tier</strong>
             <span>Express Priority</span>
           </div>
           <div className="hero-metric">
-            <strong>Safe & Live</strong>
-            <span>Instant Tracking</span>
+            <strong>JWT + RBAC</strong>
+            <span>Role-Verified API</span>
           </div>
         </div>
       </div>
@@ -170,15 +134,15 @@ export default function LoginPage() {
         <div style={{ marginBottom: '1.15rem' }}>
           <span className="eyebrow">
             <span className="live-dot" aria-hidden="true" />
-            Welcome Aboard
+            Account Portal
           </span>
-          <h2 className="page-title" style={{ fontSize: '1.75rem' }}>
-            {mode === 'login' ? 'Sign in to SwiftParcel' : 'Create your account'}
+          <h2 className="page-title" style={{ fontSize: '1.6rem' }}>
+            {mode === 'login' ? 'Sign in to SwiftParcel' : 'Create customer account'}
           </h2>
           <p className="page-subtitle">
             {mode === 'login'
-              ? 'Jump in to send parcels or check live delivery progress!'
-              : 'Sign up in seconds and ship your first parcel today.'}
+              ? 'Access parcel booking, shipment tracking, or agent tools.'
+              : 'Register to book shipments and track deliveries online.'}
           </p>
         </div>
 
@@ -268,7 +232,7 @@ export default function LoginPage() {
           )}
 
           <button type="submit" className="btn btn-primary" disabled={loading}>
-            {loading ? 'Zooming in...' : mode === 'login' ? 'Sign In & Go →' : 'Create Account →'}
+            {loading ? 'Signing in...' : mode === 'login' ? 'Sign In' : 'Create Account'}
           </button>
         </form>
 

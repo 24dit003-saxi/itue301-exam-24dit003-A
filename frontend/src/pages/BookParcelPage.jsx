@@ -57,7 +57,6 @@ export default function BookParcelPage() {
     ? Math.round(baseFare * (serviceType === 'express' ? 1.5 : 1))
     : 0;
   const selectedHub = hubs.find((h) => h._id === originHubId);
-  const boxScale = hasValidWeight ? Math.min(1.25, 0.8 + numericWeight * 0.04) : 0.85;
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -272,36 +271,25 @@ export default function BookParcelPage() {
           </h2>
 
           <div className="route-preview-box" aria-hidden="true">
-            <svg viewBox="0 0 320 112" width="100%" height="112" fill="none">
+            <svg viewBox="0 0 320 92" width="100%" height="92" fill="none">
               <path
-                d="M28 74 Q 160 12 292 74"
-                stroke={serviceType === 'express' ? '#ec4899' : '#0ea5e9'}
-                strokeWidth="3.5"
-                strokeDasharray="7 6"
+                d="M28 60 Q 160 10 292 60"
+                stroke={serviceType === 'express' ? '#fbbf24' : '#38bdf8'}
+                strokeWidth="2.8"
+                strokeDasharray="6 6"
                 className="dash-animate"
               />
-              <circle cx="28" cy="74" r="7" fill="#2563eb" />
-              <circle cx="292" cy="74" r="7" fill="#10b981" />
-
-              {/* Animated scaling 3D parcel box */}
-              <g transform="translate(160, 40)">
-                <g className="box-bounce" style={{ transform: `scale(${boxScale})` }}>
-                  {serviceType === 'express' && (
-                    <>
-                      <path d="M-26 -2 L-16 -8 L-14 0 Z" fill="#bae6fd" stroke="#0284c7" strokeWidth="1.2" />
-                      <path d="M26 -2 L16 -8 L14 0 Z" fill="#bae6fd" stroke="#0284c7" strokeWidth="1.2" />
-                    </>
-                  )}
-                  <polygon points="0,-16 18,-7 0,2 -18,-7" fill="#fde68a" stroke="#d97706" strokeWidth="1.4" />
-                  <polygon points="-18,-7 0,2 0,20 -18,11" fill="#f59e0b" stroke="#b45309" strokeWidth="1.4" />
-                  <polygon points="18,-7 0,2 0,20 18,11" fill="#fbbf24" stroke="#b45309" strokeWidth="1.4" />
-                </g>
+              <circle cx="28" cy="60" r="6" fill="#38bdf8" />
+              <circle cx="292" cy="60" r="6" fill="#4ade80" />
+              <g transform="translate(142, 16)">
+                <polygon points="18,0 36,9 18,18 0,9" fill={serviceType === 'express' ? '#fbbf24' : '#60a5fa'} />
+                <polygon points="0,9 18,18 18,34 0,25" fill="#2563eb" />
+                <polygon points="36,9 18,18 18,34 36,25" fill="#1e40af" />
               </g>
-
-              <text x="12" y="100" fill="#1e40af" fontSize="9.5" fontFamily="JetBrains Mono, monospace" fontWeight="700">
+              <text x="12" y="84" fill="#bae6fd" fontSize="9.5" fontFamily="JetBrains Mono, monospace" fontWeight="700">
                 {(selectedHub?.city || 'ORIGIN').toUpperCase().slice(0, 12)}
               </text>
-              <text x="308" y="100" textAnchor="end" fill="#047857" fontSize="9.5" fontFamily="JetBrains Mono, monospace" fontWeight="700">
+              <text x="308" y="84" textAnchor="end" fill="#bbf7d0" fontSize="9.5" fontFamily="JetBrains Mono, monospace" fontWeight="700">
                 {(destinationCity.trim() || 'DESTINATION').toUpperCase().slice(0, 12)}
               </text>
             </svg>
