@@ -83,39 +83,36 @@ export default function LoginPage() {
             {/* Subtle Map Grid Lines */}
             <path d="M0 44 H460 M0 88 H460 M0 132 H460 M92 0 V175 M184 0 V175 M276 0 V175 M368 0 V175" stroke="rgba(147,197,253,0.09)" strokeWidth="1" />
 
-            {/* Volt Lime Zigzag Delivery Path (Left Map Card style) */}
+            {/* Soft Mint-Sage Zigzag Delivery Path */}
             <path
               d="M36 128 L96 86 L152 104 L214 54"
-              stroke="#dcff3a"
-              strokeWidth="3.5"
+              stroke="#6ee7b7"
+              strokeWidth="3.2"
               strokeLinecap="round"
               strokeLinejoin="round"
               strokeDasharray="7 6"
               className="dash-animate"
             />
-            <circle cx="36" cy="128" r="7" fill="#dcff3a" />
-            <circle cx="36" cy="128" r="13" stroke="#dcff3a" strokeOpacity="0.35" strokeWidth="2" />
+            <circle cx="36" cy="128" r="7" fill="#9ae68f" />
+            <circle cx="36" cy="128" r="13" stroke="#6ee7b7" strokeOpacity="0.35" strokeWidth="2" />
 
-            {/* Kraft Cardboard Box with Neon Volt Label (Centerpiece) */}
+            {/* Kraft Cardboard Box with Soft Mint-Sage Label */}
             <g transform="translate(230, 22)">
               <polygon points="62,0 130,22 68,46 0,24" fill="#eec995" stroke="#b98b4e" strokeWidth="1.4" />
               <polygon points="0,24 68,46 68,112 0,90" fill="#d9aa6e" stroke="#a67942" strokeWidth="1.4" />
               <polygon points="68,46 130,22 130,88 68,112" fill="#c79558" stroke="#996d38" strokeWidth="1.4" />
-              {/* Volt-Lime Sticker */}
-              <polygon points="84,8 108,16 92,22 68,14" fill="#dcff3a" />
-              {/* Brand Stamp */}
+              <polygon points="84,8 108,16 92,22 68,14" fill="#9ae68f" />
               <text x="16" y="72" transform="skewY(18)" fill="#0e2968" fontFamily="Outfit, sans-serif" fontWeight="800" fontSize="13">
                 SWIFTPARCEL
               </text>
-              {/* Action Sparks */}
-              <line x1="-18" y1="32" x2="-6" y2="38" stroke="#dcff3a" strokeWidth="3" strokeLinecap="round" />
-              <line x1="-22" y1="52" x2="-8" y2="52" stroke="#dcff3a" strokeWidth="3" strokeLinecap="round" />
-              <line x1="-16" y1="70" x2="-5" y2="64" stroke="#dcff3a" strokeWidth="3" strokeLinecap="round" />
+              <line x1="-18" y1="32" x2="-6" y2="38" stroke="#6ee7b7" strokeWidth="2.8" strokeLinecap="round" />
+              <line x1="-22" y1="52" x2="-8" y2="52" stroke="#6ee7b7" strokeWidth="2.8" strokeLinecap="round" />
+              <line x1="-16" y1="70" x2="-5" y2="64" stroke="#6ee7b7" strokeWidth="2.8" strokeLinecap="round" />
             </g>
 
             {/* Cream Pickup Code Mini Card (Right) */}
             <g transform="translate(375, 22)">
-              <rect x="0" y="0" width="72" height="86" rx="10" fill="#fff8e6" stroke="#dcff3a" strokeWidth="2" />
+              <rect x="0" y="0" width="72" height="86" rx="10" fill="#fff8e6" stroke="#6ee7b7" strokeWidth="2" />
               <rect x="14" y="12" width="44" height="44" rx="4" fill="#091534" fillOpacity="0.08" stroke="#091534" strokeWidth="1.5" />
               <rect x="20" y="18" width="12" height="12" fill="#0e2968" />
               <rect x="40" y="18" width="12" height="12" fill="#0e2968" />

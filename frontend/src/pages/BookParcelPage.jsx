@@ -274,22 +274,22 @@ export default function BookParcelPage() {
             <svg viewBox="0 0 320 92" width="100%" height="92" fill="none">
               <path
                 d="M28 60 L105 32 L215 44 L292 60"
-                stroke="#dcff3a"
+                stroke="#6ee7b7"
                 strokeWidth="3"
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 strokeDasharray="6 6"
                 className="dash-animate"
               />
-              <circle cx="28" cy="60" r="6" fill="#dcff3a" />
-              <circle cx="292" cy="60" r="6" fill="#dcff3a" />
+              <circle cx="28" cy="60" r="6" fill="#9ae68f" />
+              <circle cx="292" cy="60" r="6" fill="#6ee7b7" />
               <g transform="translate(142, 16)">
                 <polygon points="18,0 36,9 18,18 0,9" fill="#eec995" />
                 <polygon points="0,9 18,18 18,34 0,25" fill="#d9aa6e" />
                 <polygon points="36,9 18,18 18,34 36,25" fill="#c79558" />
-                <polygon points="21,3 29,6 24,8 16,5" fill="#dcff3a" />
+                <polygon points="21,3 29,6 24,8 16,5" fill="#9ae68f" />
               </g>
-              <text x="12" y="84" fill="#dcff3a" fontSize="9.5" fontFamily="JetBrains Mono, monospace" fontWeight="700">
+              <text x="12" y="84" fill="#9ae68f" fontSize="9.5" fontFamily="JetBrains Mono, monospace" fontWeight="700">
                 {(selectedHub?.city || 'ORIGIN').toUpperCase().slice(0, 12)}
               </text>
               <text x="308" y="84" textAnchor="end" fill="#ffffff" fontSize="9.5" fontFamily="JetBrains Mono, monospace" fontWeight="700">
@@ -311,7 +311,7 @@ export default function BookParcelPage() {
               <span
                 style={{
                   background: '#091534',
-                  color: '#dcff3a',
+                  color: '#9ae68f',
                   padding: '0.32rem 0.7rem',
                   borderRadius: '999px',
                   fontSize: '0.74rem',

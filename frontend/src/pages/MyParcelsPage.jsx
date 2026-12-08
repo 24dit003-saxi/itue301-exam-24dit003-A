@@ -145,7 +145,7 @@ export default function MyParcelsPage() {
               <span className="stat-label">Total Parcels</span>
               <span className="stat-value">{parcels.length}</span>
             </div>
-            <span className="stat-icon" style={{ background: 'rgba(220,255,58,0.16)', color: '#dcff3a' }} aria-hidden="true">
+            <span className="stat-icon" style={{ background: 'rgba(110,231,183,0.16)', color: '#9ae68f' }} aria-hidden="true">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3">
                 <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
                 <path d="m3.3 7 8.7 5 8.7-5M12 22V12" />
@@ -186,7 +186,7 @@ export default function MyParcelsPage() {
           <div className="stat-card">
             <div>
               <span className="stat-label">Total Spend</span>
-              <span className="stat-value" style={{ color: '#dcff3a' }}>
+              <span className="stat-value" style={{ color: '#9ae68f' }}>
                 ₹{totalSpend}
               </span>
             </div>
