@@ -1,0 +1,247 @@
+import { useEffect, useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { apiRequest } from '../api';
+import { useAuth } from '../context/AuthContext';
+
+export default function BookParcelPage() {
+  const { token, logout } = useAuth();
+  const navigate = useNavigate();
+
+  const [hubs, setHubs] = useState([]);
+  const [hubsLoading, setHubsLoading] = useState(true);
+
+  const [originHubId, setOriginHubId] = useState('');
+  const [destinationCity, setDestinationCity] = useState('');
+  const [weightKg, setWeightKg] = useState('1');
+  const [serviceType, setServiceType] = useState('standard');
+
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState('');
+  const [bookedParcel, setBookedParcel] = useState(null);
+
+  useEffect(() => {
+    let active = true;
+    async function loadHubs() {
+      try {
+        const { ok, data } = await apiRequest('/api/v1/hubs');
+        if (active && ok && Array.isArray(data.hubs)) {
+          setHubs(data.hubs);
+          const firstOperational = data.hubs.find((h) => h.isOperational);
+          if (firstOperational) {
+            setOriginHubId(firstOperational._id);
+          }
+        }
+      } catch {
+        if (active) {
+          setError('Failed to load origin hubs.');
+        }
+      } finally {
+        if (active) {
+          setHubsLoading(false);
+        }
+      }
+    }
+    loadHubs();
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  // Derived directly during render from state values (not stored in separate state)
+  const numericWeight = Number(weightKg);
+  const hasValidWeight = Number.isFinite(numericWeight) && numericWeight >= 0.1;
+  const estimatedCharge = hasValidWeight
+    ? Math.round((50 + 20 * numericWeight) * (serviceType === 'express' ? 1.5 : 1))
+    : 0;
+
+  async function handleSubmit(e) {
+    e.preventDefault();
+    setError('');
+    setBookedParcel(null);
+    setSubmitting(true);
+
+    try {
+      const { status, ok, data } = await apiRequest('/api/v1/parcels', {
+        method: 'POST',
+        token,
+        body: {
+          originHubId,
+          destinationCity,
+          weightKg: Number(weightKg),
+          serviceType,
+        },
+      });
+
+      if (status === 401) {
+        logout();
+        navigate('/', { replace: true });
+        return;
+      }
+
+      if (!ok) {
+        setError(data.message || 'Unable to book parcel');
+        return;
+      }
+
+      setBookedParcel(data.parcel);
+      setDestinationCity('');
+      setWeightKg('1');
+      setServiceType('standard');
+    } catch {
+      setError('Network error while booking parcel. Please try again.');
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  return (
+    <section>
+      <div className="page-header">
+        <div>
+          <h1 className="page-title">Book a Parcel</h1>
+          <p className="page-subtitle">
+            Choose an operational origin hub, enter shipment details, and preview your fare live.
+          </p>
+        </div>
+        <Link to="/my-parcels" className="btn btn-outline">
+          View My Parcels
+        </Link>
+      </div>
+
+      <div className="book-grid">
+        <div className="card card-elevated">
+          {error && (
+            <div className="alert alert-error" role="alert" style={{ marginBottom: '1rem' }}>
+              {error}
+            </div>
+          )}
+
+          {bookedParcel && (
+            <div className="alert alert-success" role="status" style={{ marginBottom: '1rem' }}>
+              <strong>Parcel Booked!</strong> Tracking ID:{' '}
+              <code>{bookedParcel.trackingId}</code> · Charge: ₹{bookedParcel.charge}{' '}
+              <Link to="/my-parcels" style={{ textDecoration: 'underline', marginLeft: '0.4rem' }}>
+                Track now
+              </Link>
+            </div>
+          )}
+
+          <form className="form-stack" onSubmit={handleSubmit}>
+            <div className="field">
+              <label htmlFor="originHub">Origin Hub</label>
+              <select
+                id="originHub"
+                className="select"
+                value={originHubId}
+                onChange={(e) => setOriginHubId(e.target.value)}
+                disabled={hubsLoading}
+                required
+              >
+                <option value="">
+                  {hubsLoading ? 'Loading hubs...' : 'Select an origin hub'}
+                </option>
+                {hubs.map((hub) => (
+                  <option key={hub._id} value={hub._id}>
+                    {hub.name} — {hub.city} ({hub.pincode})
+                    {!hub.isOperational ? ' [Non-Operational]' : ''}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="field">
+              <label htmlFor="destinationCity">Destination City</label>
+              <input
+                id="destinationCity"
+                className="input"
+                type="text"
+                value={destinationCity}
+                onChange={(e) => setDestinationCity(e.target.value)}
+                placeholder="e.g. Mumbai, Bengaluru, Delhi"
+                required
+              />
+            </div>
+
+            <div className="field">
+              <label htmlFor="weightKg">Parcel Weight (kg)</label>
+              <input
+                id="weightKg"
+                className="input"
+                type="number"
+                step="0.1"
+                min="0.1"
+                max="30"
+                value={weightKg}
+                onChange={(e) => setWeightKg(e.target.value)}
+                placeholder="0.1 - 30 kg"
+                required
+              />
+            </div>
+
+            <div className="field">
+              <label>Service Type</label>
+              <div className="radio-group">
+                <label className={`radio-card ${serviceType === 'standard' ? 'selected' : ''}`}>
+                  <input
+                    type="radio"
+                    name="serviceType"
+                    value="standard"
+                    checked={serviceType === 'standard'}
+                    onChange={(e) => setServiceType(e.target.value)}
+                  />
+                  <div>
+                    <div style={{ fontWeight: 700, fontSize: '0.92rem' }}>Standard</div>
+                    <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>1x base rate</div>
+                  </div>
+                </label>
+
+                <label className={`radio-card ${serviceType === 'express' ? 'selected' : ''}`}>
+                  <input
+                    type="radio"
+                    name="serviceType"
+                    value="express"
+                    checked={serviceType === 'express'}
+                    onChange={(e) => setServiceType(e.target.value)}
+                  />
+                  <div>
+                    <div style={{ fontWeight: 700, fontSize: '0.92rem' }}>Express</div>
+                    <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
+                      1.5x priority
+                    </div>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <div className="estimate-box" aria-live="polite">
+              <div>
+                <div style={{ fontWeight: 700, fontSize: '0.95rem' }}>
+                  Estimated charge: ₹{estimatedCharge}
+                </div>
+                <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
+                  Formula: (₹50 + ₹20 × weight) {serviceType === 'express' ? '× 1.5' : ''}
+                </div>
+              </div>
+              <div className="estimate-value">₹{estimatedCharge}</div>
+            </div>
+
+            <button type="submit" className="btn btn-primary" disabled={submitting || hubsLoading}>
+              {submitting ? 'Booking Parcel...' : 'Confirm & Book Parcel'}
+            </button>
+          </form>
+        </div>
+
+        <aside className="card">
+          <h2 style={{ marginTop: 0, fontSize: '1.1rem' }}>Pricing & Dispatch Rules</h2>
+          <ul style={{ paddingLeft: '1.2rem', color: 'var(--text-muted)', fontSize: '0.9rem' }}>
+            <li>Base booking charge: ₹50 + ₹20 per kg.</li>
+            <li>Express delivery applies a 1.5× multiplier (rounded to nearest rupee).</li>
+            <li>Supported weight range: 0.1 kg to 30 kg per parcel.</li>
+            <li>Only operational hubs accept new parcel bookings.</li>
+            <li>Final fare and unique tracking ID are verified by the server.</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+  );
+}
