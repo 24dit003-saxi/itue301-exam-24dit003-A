@@ -1,36 +1,36 @@
 const STATUS_COLOR_MAP = {
   booked: {
-    bg: 'rgba(59, 130, 246, 0.16)',
-    text: '#93c5fd',
-    border: 'rgba(59, 130, 246, 0.45)',
+    bg: '#dbeafe',
+    text: '#1d4ed8',
+    border: '#93c5fd',
     label: 'Booked',
     step: 1,
   },
   'in-transit': {
-    bg: 'rgba(249, 115, 22, 0.16)',
-    text: '#fdba74',
-    border: 'rgba(249, 115, 22, 0.45)',
+    bg: '#ffedd5',
+    text: '#c2410c',
+    border: '#fdba74',
     label: 'In Transit',
     step: 2,
   },
   'out-for-delivery': {
-    bg: 'rgba(168, 85, 247, 0.18)',
-    text: '#d8b4fe',
-    border: 'rgba(168, 85, 247, 0.45)',
+    bg: '#f3e8ff',
+    text: '#7e22ce',
+    border: '#d8b4fe',
     label: 'Out for Delivery',
     step: 3,
   },
   delivered: {
-    bg: 'rgba(34, 197, 94, 0.16)',
-    text: '#86efac',
-    border: 'rgba(34, 197, 94, 0.45)',
+    bg: '#dcfce7',
+    text: '#15803d',
+    border: '#86efac',
     label: 'Delivered',
     step: 4,
   },
   cancelled: {
-    bg: 'rgba(148, 163, 184, 0.14)',
-    text: '#cbd5e1',
-    border: 'rgba(148, 163, 184, 0.35)',
+    bg: '#f1f5f9',
+    text: '#475569',
+    border: '#cbd5e1',
     label: 'Cancelled',
     step: 0,
   },
@@ -51,7 +51,7 @@ export default function ParcelCard({
     <article className="card parcel-card">
       <div className="parcel-top">
         <div>
-          <span className="meta-label">Airway Bill / Tracking ID</span>
+          <span className="meta-label">Tracking ID</span>
           <div className="tracking-id">{trackingId}</div>
         </div>
 
@@ -103,13 +103,13 @@ export default function ParcelCard({
           <span className="meta-value mono">{weightKg} kg</span>
         </div>
         <div>
-          <span className="meta-label">Service Tier</span>
+          <span className="meta-label">Service</span>
           <span className="meta-value" style={{ textTransform: 'capitalize' }}>
             {serviceType}
           </span>
         </div>
         <div>
-          <span className="meta-label">Current State</span>
+          <span className="meta-label">Status</span>
           <span className="meta-value" style={{ textTransform: 'capitalize' }}>
             {status}
           </span>
@@ -118,7 +118,7 @@ export default function ParcelCard({
 
       <div className="parcel-footer">
         <div>
-          <span className="meta-label">Total Charge</span>
+          <span className="meta-label">Charge</span>
           <span className="charge-amount">₹{charge}</span>
         </div>
 

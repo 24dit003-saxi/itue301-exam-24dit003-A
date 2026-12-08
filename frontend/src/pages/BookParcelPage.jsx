@@ -57,6 +57,7 @@ export default function BookParcelPage() {
     ? Math.round(baseFare * (serviceType === 'express' ? 1.5 : 1))
     : 0;
   const selectedHub = hubs.find((h) => h._id === originHubId);
+  const boxScale = hasValidWeight ? Math.min(1.25, 0.8 + numericWeight * 0.04) : 0.85;
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -104,11 +105,11 @@ export default function BookParcelPage() {
         <div>
           <span className="eyebrow">
             <span className="live-dot" aria-hidden="true" />
-            New Shipment Dispatch
+            Ready to Ship
           </span>
           <h1 className="page-title">Book a Parcel</h1>
           <p className="page-subtitle">
-            Select an operational hub, set weight & priority tier, and review live fare calculation.
+            Pick your starting hub, destination city, and see your parcel grow and price live!
           </p>
         </div>
         <Link to="/my-parcels" className="btn btn-outline">
@@ -211,13 +212,13 @@ export default function BookParcelPage() {
                   />
                   <div>
                     <div style={{ fontWeight: 700, fontSize: '0.94rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" strokeWidth="2.2">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563eb" strokeWidth="2.3">
                         <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
                       </svg>
                       Standard
                     </div>
                     <div style={{ fontSize: '0.78rem', color: 'var(--ink-muted)' }}>
-                      1.0× base rate
+                      1.0× friendly rate
                     </div>
                   </div>
                 </label>
@@ -232,13 +233,13 @@ export default function BookParcelPage() {
                   />
                   <div>
                     <div style={{ fontWeight: 700, fontSize: '0.94rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-                      <svg width="15" height="15" viewBox="0 0 24 24" fill="#fbbf24">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="#f59e0b">
                         <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" />
                       </svg>
-                      Express Priority
+                      Express Rocket
                     </div>
                     <div style={{ fontSize: '0.78rem', color: 'var(--ink-muted)' }}>
-                      1.5× priority rate
+                      1.5× super speed
                     </div>
                   </div>
                 </label>
@@ -259,39 +260,48 @@ export default function BookParcelPage() {
             </div>
 
             <button type="submit" className="btn btn-primary" disabled={submitting || hubsLoading}>
-              {submitting ? 'Dispatching Parcel...' : 'Confirm & Book Parcel →'}
+              {submitting ? 'Sending Parcel...' : 'Confirm & Book Parcel →'}
             </button>
           </form>
         </div>
 
         <aside className="card receipt-card">
-          <span className="eyebrow">Live Airway Telemetry</span>
-          <h2 style={{ marginTop: 0, marginBottom: '1rem', fontSize: '1.25rem' }}>
+          <span className="eyebrow">Live Parcel Visualizer</span>
+          <h2 style={{ marginTop: 0, marginBottom: '1rem', fontSize: '1.3rem' }}>
             Dispatch Preview
           </h2>
 
           <div className="route-preview-box" aria-hidden="true">
-            <svg viewBox="0 0 320 92" width="100%" height="92" fill="none">
+            <svg viewBox="0 0 320 112" width="100%" height="112" fill="none">
               <path
-                d="M28 60 Q 160 10 292 60"
-                stroke={serviceType === 'express' ? '#fbbf24' : '#38bdf8'}
-                strokeWidth="2.8"
-                strokeDasharray="6 6"
+                d="M28 74 Q 160 12 292 74"
+                stroke={serviceType === 'express' ? '#ec4899' : '#0ea5e9'}
+                strokeWidth="3.5"
+                strokeDasharray="7 6"
                 className="dash-animate"
               />
-              <circle cx="28" cy="60" r="6" fill="#38bdf8" />
-              <circle cx="28" cy="60" r="12" stroke="#38bdf8" strokeOpacity="0.3" strokeWidth="2" />
-              <circle cx="292" cy="60" r="6" fill="#4ade80" />
-              <circle cx="292" cy="60" r="12" stroke="#4ade80" strokeOpacity="0.3" strokeWidth="2" />
-              <g transform="translate(142, 16)">
-                <polygon points="18,0 36,9 18,18 0,9" fill={serviceType === 'express' ? '#fbbf24' : '#38bdf8'} />
-                <polygon points="0,9 18,18 18,34 0,25" fill="#1d4ed8" />
-                <polygon points="36,9 18,18 18,34 36,25" fill="#312e81" />
+              <circle cx="28" cy="74" r="7" fill="#2563eb" />
+              <circle cx="292" cy="74" r="7" fill="#10b981" />
+
+              {/* Animated scaling 3D parcel box */}
+              <g transform="translate(160, 40)">
+                <g className="box-bounce" style={{ transform: `scale(${boxScale})` }}>
+                  {serviceType === 'express' && (
+                    <>
+                      <path d="M-26 -2 L-16 -8 L-14 0 Z" fill="#bae6fd" stroke="#0284c7" strokeWidth="1.2" />
+                      <path d="M26 -2 L16 -8 L14 0 Z" fill="#bae6fd" stroke="#0284c7" strokeWidth="1.2" />
+                    </>
+                  )}
+                  <polygon points="0,-16 18,-7 0,2 -18,-7" fill="#fde68a" stroke="#d97706" strokeWidth="1.4" />
+                  <polygon points="-18,-7 0,2 0,20 -18,11" fill="#f59e0b" stroke="#b45309" strokeWidth="1.4" />
+                  <polygon points="18,-7 0,2 0,20 18,11" fill="#fbbf24" stroke="#b45309" strokeWidth="1.4" />
+                </g>
               </g>
-              <text x="12" y="84" fill="#bae6fd" fontSize="9.5" fontFamily="JetBrains Mono, monospace" fontWeight="700">
+
+              <text x="12" y="100" fill="#1e40af" fontSize="9.5" fontFamily="JetBrains Mono, monospace" fontWeight="700">
                 {(selectedHub?.city || 'ORIGIN').toUpperCase().slice(0, 12)}
               </text>
-              <text x="308" y="84" textAnchor="end" fill="#bbf7d0" fontSize="9.5" fontFamily="JetBrains Mono, monospace" fontWeight="700">
+              <text x="308" y="100" textAnchor="end" fill="#047857" fontSize="9.5" fontFamily="JetBrains Mono, monospace" fontWeight="700">
                 {(destinationCity.trim() || 'DESTINATION').toUpperCase().slice(0, 12)}
               </text>
             </svg>
@@ -319,15 +329,14 @@ export default function BookParcelPage() {
           </div>
 
           <div className="receipt-total">
-            <span style={{ color: 'var(--ink-muted)', fontWeight: 700 }}>Estimated Total</span>
-            <span className="mono" style={{ fontSize: '1.7rem', fontWeight: 700, color: '#22d3ee' }}>
+            <span style={{ color: 'var(--ink-secondary)', fontWeight: 700 }}>Estimated Total</span>
+            <span className="display-font" style={{ fontSize: '1.85rem', fontWeight: 700, color: 'var(--blue)' }}>
               ₹{estimatedCharge}
             </span>
           </div>
 
-          <p style={{ fontSize: '0.78rem', color: 'var(--ink-muted)', marginTop: '1.1rem', marginBottom: 0 }}>
-            Final fare and unique tracking ID are computed authoritatively by the Express server on
-            booking.
+          <p style={{ fontSize: '0.78rem', color: 'var(--ink-muted)', marginTop: '1rem', marginBottom: 0 }}>
+            Final fare and tracking ID are calculated safely by the Express server on booking.
           </p>
         </aside>
       </div>

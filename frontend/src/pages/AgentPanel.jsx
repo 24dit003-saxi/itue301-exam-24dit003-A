@@ -90,11 +90,11 @@ export default function AgentPanel() {
         <div>
           <span className="eyebrow">
             <span className="live-dot" aria-hidden="true" />
-            Lazy-Loaded Command Center
+            Lazy-Loaded Control Tower
           </span>
           <h1 className="page-title">Agent Operations Panel</h1>
           <p className="page-subtitle">
-            Control regional hub availability (with cache invalidation) and advance shipment stages.
+            Switch hub status (with instant cache invalidation) and move parcels along their route.
           </p>
         </div>
       </div>
@@ -113,15 +113,15 @@ export default function AgentPanel() {
       ) : (
         <div className="form-stack">
           <div className="card">
-            <h2 style={{ marginTop: 0, fontSize: '1.2rem' }}>Regional Hub Network</h2>
+            <h2 style={{ marginTop: 0, fontSize: '1.25rem' }}>Regional Hub Stations</h2>
             <div className="parcels-grid">
               {hubs.map((hub) => (
                 <div
                   key={hub._id}
                   className="card"
-                  style={{ padding: '1.15rem', background: 'rgba(6, 9, 19, 0.55)' }}
+                  style={{ padding: '1.15rem', background: '#f8fbff' }}
                 >
-                  <div style={{ fontWeight: 700, fontSize: '1rem' }}>{hub.name}</div>
+                  <div style={{ fontWeight: 700, fontSize: '1.02rem' }}>{hub.name}</div>
                   <div style={{ fontSize: '0.86rem', color: 'var(--ink-muted)', marginBottom: '0.85rem' }}>
                     {hub.city} · <span className="mono">{hub.pincode}</span>
                   </div>
@@ -129,13 +129,9 @@ export default function AgentPanel() {
                     <span
                       className="status-pill"
                       style={{
-                        backgroundColor: hub.isOperational
-                          ? 'rgba(34, 197, 94, 0.16)'
-                          : 'rgba(239, 68, 68, 0.16)',
-                        color: hub.isOperational ? '#86efac' : '#fca5a5',
-                        borderColor: hub.isOperational
-                          ? 'rgba(34, 197, 94, 0.45)'
-                          : 'rgba(239, 68, 68, 0.45)',
+                        backgroundColor: hub.isOperational ? '#dcfce7' : '#fee2e2',
+                        color: hub.isOperational ? '#15803d' : '#b91c1c',
+                        borderColor: hub.isOperational ? '#86efac' : '#fecaca',
                       }}
                     >
                       <span className="status-dot" aria-hidden="true" />
@@ -155,7 +151,7 @@ export default function AgentPanel() {
           </div>
 
           <div className="card">
-            <h2 style={{ marginTop: 0, fontSize: '1.2rem' }}>Parcel Status Updates</h2>
+            <h2 style={{ marginTop: 0, fontSize: '1.25rem' }}>Parcel Status Updates</h2>
             {parcels.length === 0 ? (
               <p style={{ color: 'var(--ink-muted)', marginBottom: 0 }}>
                 Status update queue placeholder: no customer parcels have been booked yet.
@@ -170,13 +166,13 @@ export default function AgentPanel() {
                     <div
                       key={parcel._id}
                       className="card"
-                      style={{ padding: '1.15rem', background: 'rgba(6, 9, 19, 0.55)' }}
+                      style={{ padding: '1.15rem', background: '#f8fbff' }}
                     >
                       <div className="tracking-id">{parcel.trackingId}</div>
                       <div style={{ fontSize: '0.88rem', color: 'var(--ink-muted)', margin: '0.35rem 0 0.85rem' }}>
                         To <strong style={{ color: 'var(--ink)' }}>{parcel.destinationCity}</strong> ·{' '}
                         {parcel.weightKg} kg · Current:{' '}
-                        <strong style={{ color: '#67e8f9' }}>{parcel.status}</strong>
+                        <strong style={{ color: 'var(--blue)' }}>{parcel.status}</strong>
                       </div>
                       {canAdvance ? (
                         <button
