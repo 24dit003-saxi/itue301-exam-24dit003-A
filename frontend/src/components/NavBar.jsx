@@ -12,19 +12,32 @@ export default function NavBar() {
   }
 
   const isActive = (path) => (location.pathname === path ? 'nav-link active' : 'nav-link');
+  const initials = (customer?.name || 'U')
+    .split(' ')
+    .map((part) => part[0])
+    .join('')
+    .slice(0, 2)
+    .toUpperCase();
 
   return (
     <header className="navbar">
       <div className="navbar-inner">
         <Link to={token ? (role === 'agent' ? '/agent' : '/my-parcels') : '/'} className="brand">
-          <span className="brand-mark">SP</span>
+          <span className="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
+              <path d="m3.3 7 8.7 5 8.7-5" />
+              <path d="M12 22V12" />
+            </svg>
+          </span>
           <span>SwiftParcel</span>
+          <span className="brand-tag">Express Net</span>
         </Link>
 
         <nav className="nav-links" aria-label="Primary navigation">
           {!token && (
             <Link to="/" className={isActive('/')}>
-              Login
+              Sign In
             </Link>
           )}
           {token && role !== 'agent' && (
@@ -46,8 +59,13 @@ export default function NavBar() {
 
         {token && (
           <div className="nav-user">
-            <span className="role-chip">{role}</span>
-            <span style={{ fontSize: '0.88rem', fontWeight: 600 }}>{customer?.name}</span>
+            <div className="user-pill">
+              <span className="user-avatar" aria-hidden="true">
+                {initials}
+              </span>
+              <span style={{ fontSize: '0.86rem', fontWeight: 700 }}>{customer?.name}</span>
+              <span className="role-chip">{role}</span>
+            </div>
             <button type="button" className="btn btn-outline btn-sm" onClick={handleLogout}>
               Logout
             </button>

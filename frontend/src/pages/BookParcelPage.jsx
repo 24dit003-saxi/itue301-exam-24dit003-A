@@ -3,6 +3,8 @@ import { Link, useNavigate } from 'react-router-dom';
 import { apiRequest } from '../api';
 import { useAuth } from '../context/AuthContext';
 
+const WEIGHT_PRESETS = ['0.5', '1', '2', '5', '10'];
+
 export default function BookParcelPage() {
   const { token, logout } = useAuth();
   const navigate = useNavigate();
@@ -12,7 +14,7 @@ export default function BookParcelPage() {
 
   const [originHubId, setOriginHubId] = useState('');
   const [destinationCity, setDestinationCity] = useState('');
-  const [weightKg, setWeightKg] = useState('1');
+  const [weightKg, setWeightKg] = useState('2');
   const [serviceType, setServiceType] = useState('standard');
 
   const [submitting, setSubmitting] = useState(false);
@@ -47,12 +49,14 @@ export default function BookParcelPage() {
     };
   }, []);
 
-  // Derived directly during render from state values (not stored in separate state)
+  // Derived directly during render from state values (never stored in separate state)
   const numericWeight = Number(weightKg);
   const hasValidWeight = Number.isFinite(numericWeight) && numericWeight >= 0.1;
+  const baseFare = hasValidWeight ? 50 + 20 * numericWeight : 0;
   const estimatedCharge = hasValidWeight
-    ? Math.round((50 + 20 * numericWeight) * (serviceType === 'express' ? 1.5 : 1))
+    ? Math.round(baseFare * (serviceType === 'express' ? 1.5 : 1))
     : 0;
+  const selectedHub = hubs.find((h) => h._id === originHubId);
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -85,7 +89,7 @@ export default function BookParcelPage() {
 
       setBookedParcel(data.parcel);
       setDestinationCity('');
-      setWeightKg('1');
+      setWeightKg('2');
       setServiceType('standard');
     } catch {
       setError('Network error while booking parcel. Please try again.');
@@ -98,9 +102,10 @@ export default function BookParcelPage() {
     <section>
       <div className="page-header">
         <div>
+          <span className="eyebrow">New Dispatch</span>
           <h1 className="page-title">Book a Parcel</h1>
           <p className="page-subtitle">
-            Choose an operational origin hub, enter shipment details, and preview your fare live.
+            Select an operational hub, set weight & priority tier, and review live fare calculation.
           </p>
         </div>
         <Link to="/my-parcels" className="btn btn-outline">
@@ -120,8 +125,8 @@ export default function BookParcelPage() {
             <div className="alert alert-success" role="status" style={{ marginBottom: '1rem' }}>
               <strong>Parcel Booked!</strong> Tracking ID:{' '}
               <code>{bookedParcel.trackingId}</code> · Charge: ₹{bookedParcel.charge}{' '}
-              <Link to="/my-parcels" style={{ textDecoration: 'underline', marginLeft: '0.4rem' }}>
-                Track now
+              <Link to="/my-parcels" style={{ textDecoration: 'underline', marginLeft: '0.45rem' }}>
+                Track parcel →
               </Link>
             </div>
           )}
@@ -176,6 +181,18 @@ export default function BookParcelPage() {
                 placeholder="0.1 - 30 kg"
                 required
               />
+              <div className="weight-presets">
+                {WEIGHT_PRESETS.map((preset) => (
+                  <button
+                    key={preset}
+                    type="button"
+                    className={`preset-chip ${String(weightKg) === preset ? 'active' : ''}`}
+                    onClick={() => setWeightKg(preset)}
+                  >
+                    {preset} kg
+                  </button>
+                ))}
+              </div>
             </div>
 
             <div className="field">
@@ -191,7 +208,9 @@ export default function BookParcelPage() {
                   />
                   <div>
                     <div style={{ fontWeight: 700, fontSize: '0.92rem' }}>Standard</div>
-                    <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>1x base rate</div>
+                    <div style={{ fontSize: '0.78rem', color: 'var(--ink-muted)' }}>
+                      1.0× base rate
+                    </div>
                   </div>
                 </label>
 
@@ -204,9 +223,9 @@ export default function BookParcelPage() {
                     onChange={(e) => setServiceType(e.target.value)}
                   />
                   <div>
-                    <div style={{ fontWeight: 700, fontSize: '0.92rem' }}>Express</div>
-                    <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
-                      1.5x priority
+                    <div style={{ fontWeight: 700, fontSize: '0.92rem' }}>Express Priority</div>
+                    <div style={{ fontSize: '0.78rem', color: 'var(--ink-muted)' }}>
+                      1.5× priority rate
                     </div>
                   </div>
                 </label>
@@ -215,11 +234,12 @@ export default function BookParcelPage() {
 
             <div className="estimate-box" aria-live="polite">
               <div>
-                <div style={{ fontWeight: 700, fontSize: '0.95rem' }}>
+                <div style={{ fontWeight: 800, fontSize: '0.96rem' }}>
                   Estimated charge: ₹{estimatedCharge}
                 </div>
-                <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
-                  Formula: (₹50 + ₹20 × weight) {serviceType === 'express' ? '× 1.5' : ''}
+                <div style={{ fontSize: '0.78rem', color: 'var(--ink-muted)' }}>
+                  (₹50 + ₹20 × {hasValidWeight ? numericWeight : 0} kg)
+                  {serviceType === 'express' ? ' × 1.5' : ''}
                 </div>
               </div>
               <div className="estimate-value">₹{estimatedCharge}</div>
@@ -231,15 +251,70 @@ export default function BookParcelPage() {
           </form>
         </div>
 
-        <aside className="card">
-          <h2 style={{ marginTop: 0, fontSize: '1.1rem' }}>Pricing & Dispatch Rules</h2>
-          <ul style={{ paddingLeft: '1.2rem', color: 'var(--text-muted)', fontSize: '0.9rem' }}>
-            <li>Base booking charge: ₹50 + ₹20 per kg.</li>
-            <li>Express delivery applies a 1.5× multiplier (rounded to nearest rupee).</li>
-            <li>Supported weight range: 0.1 kg to 30 kg per parcel.</li>
-            <li>Only operational hubs accept new parcel bookings.</li>
-            <li>Final fare and unique tracking ID are verified by the server.</li>
-          </ul>
+        <aside className="card receipt-card">
+          <span className="eyebrow" style={{ color: '#7dd3fc' }}>
+            Live Fare Summary
+          </span>
+          <h2 style={{ marginTop: 0, marginBottom: '0.9rem', fontSize: '1.2rem' }}>
+            Dispatch Preview
+          </h2>
+
+          <div className="route-preview-box" aria-hidden="true">
+            <svg viewBox="0 0 300 68" width="100%" height="68" fill="none">
+              <path
+                d="M26 42 Q 150 6 274 42"
+                stroke={serviceType === 'express' ? '#fbbf24' : '#38bdf8'}
+                strokeWidth="2.5"
+                strokeDasharray="5 5"
+                className="dash-animate"
+              />
+              <circle cx="26" cy="42" r="6" fill="#38bdf8" />
+              <circle cx="274" cy="42" r="6" fill="#4ade80" />
+              <g transform="translate(136, 12)">
+                <rect x="0" y="0" width="28" height="18" rx="4" fill={serviceType === 'express' ? '#f59e0b' : '#2563eb'} />
+                <path d="M5 9h18M18 5l5 4-5 4" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+              </g>
+              <text x="8" y="62" fill="#cbd5e1" fontSize="9.5" fontWeight="700">
+                {(selectedHub?.city || 'ORIGIN').toUpperCase().slice(0, 12)}
+              </text>
+              <text x="292" y="62" textAnchor="end" fill="#bbf7d0" fontSize="9.5" fontWeight="700">
+                {(destinationCity.trim() || 'DESTINATION').toUpperCase().slice(0, 12)}
+              </text>
+            </svg>
+          </div>
+
+          <div className="receipt-row">
+            <span>Origin Hub</span>
+            <strong>{selectedHub ? selectedHub.city : '—'}</strong>
+          </div>
+          <div className="receipt-row">
+            <span>Destination</span>
+            <strong>{destinationCity.trim() || '—'}</strong>
+          </div>
+          <div className="receipt-row">
+            <span>Weight</span>
+            <strong className="mono">{hasValidWeight ? `${numericWeight} kg` : '—'}</strong>
+          </div>
+          <div className="receipt-row">
+            <span>Base + Weight Fee</span>
+            <strong className="mono">₹{Math.round(baseFare)}</strong>
+          </div>
+          <div className="receipt-row">
+            <span>Express Multiplier</span>
+            <strong className="mono">{serviceType === 'express' ? '1.5×' : '1.0×'}</strong>
+          </div>
+
+          <div className="receipt-total">
+            <span style={{ color: '#94a3b8', fontWeight: 700 }}>Estimated Total</span>
+            <span className="mono" style={{ fontSize: '1.65rem', fontWeight: 700, color: '#38bdf8' }}>
+              ₹{estimatedCharge}
+            </span>
+          </div>
+
+          <p style={{ fontSize: '0.78rem', color: '#94a3b8', marginTop: '1.1rem', marginBottom: 0 }}>
+            Final charge and unique tracking ID are computed authoritatively on the server upon
+            booking.
+          </p>
         </aside>
       </div>
     </section>

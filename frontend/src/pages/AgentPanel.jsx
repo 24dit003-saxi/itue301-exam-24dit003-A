@@ -88,9 +88,10 @@ export default function AgentPanel() {
     <section>
       <div className="page-header">
         <div>
+          <span className="eyebrow">Lazy-Loaded Workspace</span>
           <h1 className="page-title">Agent Operations Panel</h1>
           <p className="page-subtitle">
-            Lazy-loaded delivery agent workspace for hub availability and parcel status updates.
+            Manage regional hub availability and advance parcel transit stages cleanly.
           </p>
         </div>
       </div>
@@ -112,10 +113,10 @@ export default function AgentPanel() {
             <h2 style={{ marginTop: 0, fontSize: '1.15rem' }}>Hub Operational Controls</h2>
             <div className="parcels-grid">
               {hubs.map((hub) => (
-                <div key={hub._id} className="card" style={{ padding: '1rem' }}>
-                  <div style={{ fontWeight: 700 }}>{hub.name}</div>
-                  <div style={{ fontSize: '0.86rem', color: 'var(--text-muted)', marginBottom: '0.75rem' }}>
-                    {hub.city} · {hub.pincode}
+                <div key={hub._id} className="card" style={{ padding: '1.1rem' }}>
+                  <div style={{ fontWeight: 700, fontSize: '1rem' }}>{hub.name}</div>
+                  <div style={{ fontSize: '0.86rem', color: 'var(--ink-muted)', marginBottom: '0.85rem' }}>
+                    {hub.city} · <span className="mono">{hub.pincode}</span>
                   </div>
                   <div className="parcel-footer">
                     <span
@@ -123,8 +124,10 @@ export default function AgentPanel() {
                       style={{
                         backgroundColor: hub.isOperational ? '#dcfce7' : '#fee2e2',
                         color: hub.isOperational ? '#15803d' : '#b91c1c',
+                        borderColor: hub.isOperational ? '#86efac' : '#fecaca',
                       }}
                     >
+                      <span className="status-dot" aria-hidden="true" />
                       {hub.isOperational ? 'Operational' : 'Maintenance'}
                     </span>
                     <button
@@ -132,7 +135,7 @@ export default function AgentPanel() {
                       className="btn btn-outline btn-sm"
                       onClick={() => toggleHub(hub._id)}
                     >
-                      Toggle
+                      Toggle Hub
                     </button>
                   </div>
                 </div>
@@ -143,7 +146,7 @@ export default function AgentPanel() {
           <div className="card">
             <h2 style={{ marginTop: 0, fontSize: '1.15rem' }}>Parcel Status Updates</h2>
             {parcels.length === 0 ? (
-              <p style={{ color: 'var(--text-muted)', marginBottom: 0 }}>
+              <p style={{ color: 'var(--ink-muted)', marginBottom: 0 }}>
                 Status update queue placeholder: no customer parcels have been booked yet.
               </p>
             ) : (
@@ -153,11 +156,11 @@ export default function AgentPanel() {
                   const canAdvance = idx >= 0 && idx < FLOW.length - 1;
                   const nextStatus = canAdvance ? FLOW[idx + 1] : null;
                   return (
-                    <div key={parcel._id} className="card" style={{ padding: '1rem' }}>
+                    <div key={parcel._id} className="card" style={{ padding: '1.1rem' }}>
                       <div className="tracking-id">{parcel.trackingId}</div>
-                      <div style={{ fontSize: '0.88rem', color: 'var(--text-muted)', margin: '0.3rem 0 0.75rem' }}>
-                        To {parcel.destinationCity} · {parcel.weightKg} kg · Current:{' '}
-                        <strong>{parcel.status}</strong>
+                      <div style={{ fontSize: '0.88rem', color: 'var(--ink-muted)', margin: '0.35rem 0 0.85rem' }}>
+                        To <strong>{parcel.destinationCity}</strong> · {parcel.weightKg} kg ·
+                        Current: <strong>{parcel.status}</strong>
                       </div>
                       {canAdvance ? (
                         <button
@@ -165,7 +168,7 @@ export default function AgentPanel() {
                           className="btn btn-primary btn-sm"
                           onClick={() => advanceParcelStatus(parcel)}
                         >
-                          Move to {nextStatus}
+                          Move to {nextStatus} →
                         </button>
                       ) : (
                         <span className="role-chip">Final State</span>

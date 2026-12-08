@@ -87,30 +87,39 @@ export default function MyParcelsPage() {
     }
   }
 
-  // Derive filtered array at render time while keeping full parcels array in state
+  // Derive filtered array and summary metrics at render time while keeping full array in state
   const filteredParcels =
     statusFilter === 'All'
       ? parcels
       : parcels.filter((parcel) => parcel.status === statusFilter);
 
+  const activeCount = parcels.filter((p) =>
+    ['booked', 'in-transit', 'out-for-delivery'].includes(p.status)
+  ).length;
+  const deliveredCount = parcels.filter((p) => p.status === 'delivered').length;
+  const totalSpend = parcels
+    .filter((p) => p.status !== 'cancelled')
+    .reduce((sum, p) => sum + (p.charge || 0), 0);
+
   return (
     <section>
       <div className="page-header">
         <div>
+          <span className="eyebrow">Shipment Dashboard</span>
           <h1 className="page-title">My Parcels</h1>
           <p className="page-subtitle">
-            Track live shipment statuses, inspect charges, or cancel booked parcels.
+            Monitor active shipments, filter by delivery stage, or cancel booked parcels.
           </p>
         </div>
 
         <div className="filter-bar">
-          <label htmlFor="statusFilter" style={{ fontSize: '0.88rem', fontWeight: 600 }}>
-            Status:
+          <label htmlFor="statusFilter" style={{ fontSize: '0.86rem', fontWeight: 700 }}>
+            Filter Status:
           </label>
           <select
             id="statusFilter"
             className="select"
-            style={{ width: 'auto', minWidth: '170px' }}
+            style={{ width: 'auto', minWidth: '175px' }}
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
           >
@@ -126,6 +135,65 @@ export default function MyParcelsPage() {
         </div>
       </div>
 
+      {!loading && parcels.length > 0 && (
+        <div className="stats-strip">
+          <div className="stat-card">
+            <div>
+              <span className="stat-label">Total Parcels</span>
+              <span className="stat-value">{parcels.length}</span>
+            </div>
+            <span className="stat-icon" style={{ background: '#eff6ff', color: '#2563eb' }} aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+                <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
+                <path d="m3.3 7 8.7 5 8.7-5M12 22V12" />
+              </svg>
+            </span>
+          </div>
+          <div className="stat-card">
+            <div>
+              <span className="stat-label">Active Shipments</span>
+              <span className="stat-value" style={{ color: 'var(--primary)' }}>
+                {activeCount}
+              </span>
+            </div>
+            <span className="stat-icon" style={{ background: '#ffedd5', color: '#c2410c' }} aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+                <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" />
+                <path d="M15 18H9" />
+                <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" />
+                <circle cx="17" cy="18" r="2" />
+                <circle cx="7" cy="18" r="2" />
+              </svg>
+            </span>
+          </div>
+          <div className="stat-card">
+            <div>
+              <span className="stat-label">Delivered</span>
+              <span className="stat-value" style={{ color: 'var(--success)' }}>
+                {deliveredCount}
+              </span>
+            </div>
+            <span className="stat-icon" style={{ background: '#dcfce7', color: '#15803d' }} aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                <path d="m9 11 3 3L22 4" />
+              </svg>
+            </span>
+          </div>
+          <div className="stat-card">
+            <div>
+              <span className="stat-label">Total Spend</span>
+              <span className="stat-value mono">₹{totalSpend}</span>
+            </div>
+            <span className="stat-icon" style={{ background: '#f3e8ff', color: '#7e22ce' }} aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+                <path d="M6 3h12M6 8h12M6 13l8.5 8M6 13h3a4 4 0 0 0 0-8" />
+              </svg>
+            </span>
+          </div>
+        </div>
+      )}
+
       {error && (
         <div className="alert alert-error" role="alert" style={{ marginBottom: '1rem' }}>
           {error}
@@ -139,7 +207,20 @@ export default function MyParcelsPage() {
         </div>
       ) : filteredParcels.length === 0 ? (
         <div className="card empty-state">
-          <h2 style={{ marginTop: 0, fontSize: '1.15rem', color: 'var(--text)' }}>
+          <svg
+            width="56"
+            height="56"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="#94a3b8"
+            strokeWidth="1.6"
+            style={{ marginBottom: '0.75rem' }}
+            aria-hidden="true"
+          >
+            <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
+            <path d="m3.3 7 8.7 5 8.7-5M12 22V12" />
+          </svg>
+          <h2 style={{ marginTop: 0, fontSize: '1.15rem', color: 'var(--ink)' }}>
             No parcels found
           </h2>
           <p>
