@@ -66,6 +66,27 @@ It exposes distinct resource-oriented URIs (`/api/v1/auth/*`, `/api/v1/hubs`, `/
 
 ---
 
+## Task 4: MongoDB + Mongoose Schema Design, Validation & Error Mapping
+
+Yes — Task 4 is fully implemented in `backend/models/` (`Customer`, `Hub`, `Parcel`), `backend/seed/seed.js`, `backend/routes/parcelRoutes.js`, and `backend/middleware/errorHandler.js`:
+
+- **Collections (`{ timestamps: true }`):**
+  - `Customer`: `name` (required), `email` (required, unique, lowercase), `password` (required, `select: false`), `phone` (String), `role` (`customer | agent | admin`, default `customer`).
+  - `Hub`: `name` (required), `city` (required), `pincode` (required, 6-digit regex `/^\d{6}$/`), `isOperational` (Boolean, default `true`).
+  - `Parcel`: `trackingId` (required, unique), `customerId` (ref `Customer`), `originHubId` (ref `Hub`), `destinationCity` (required), `weightKg` (min `0.1`, max `30`), `serviceType` (`standard | express`), `charge` (min `0`), `status` (`booked | in-transit | out-for-delivery | delivered | cancelled`), with compound index `{ customerId: 1, createdAt: -1 }`.
+- **Seeded Data (`npm run seed`):** 4 hubs (Ahmedabad, Surat, Vadodara operational; Rajkot with `isOperational: false`) plus demo customer and agent accounts.
+- **Business Rules Verified:**
+  - `POST /api/v1/parcels` rejects non-operational/missing hubs (`400`), computes `charge = Math.round((50 + 20 * weightKg) * (serviceType === 'express' ? 1.5 : 1))` server-side ignoring client-supplied charges, generates `SP...` `trackingId`, and returns `201`.
+  - `PATCH /api/v1/parcels/:id/cancel` allows cancellation only when `status === 'booked'` (else `400`).
+  - `PATCH /api/v1/parcels/:id/status` enforces strict forward-only transitions (`booked -> in-transit -> out-for-delivery -> delivered`, returning `400` on skipped/backward transitions).
+  - `GET /api/v1/parcels/my` filters by `req.user.id`, sorts newest first, and populates `originHubId` (`name city`).
+- **Mongoose Error Mapping (`errorHandler.js`):**
+  - `ValidationError` → `400` with `{ success: false, message, errors: [...] }`
+  - Duplicate Key (`code: 11000`, e.g., duplicate email) → `409` `{ success: false, message: "Duplicate value for email: record already exists" }`
+  - Invalid ObjectId (`CastError`) → `400` `{ success: false, message: "Invalid _id format" }`
+
+---
+
 ## Task 5(b): Hub Cache Response-Time Evidence (`GET /api/v1/hubs`)
 
 Measured end-to-end request latencies across 3 cache misses (`X-Cache: MISS`, served from MongoDB) and 3 cache hits (`X-Cache: HIT`, served from `node-cache` with 60s TTL):
