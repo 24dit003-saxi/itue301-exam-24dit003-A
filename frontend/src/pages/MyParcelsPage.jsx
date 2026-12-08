@@ -105,16 +105,19 @@ export default function MyParcelsPage() {
     <section>
       <div className="page-header">
         <div>
-          <span className="eyebrow">Shipment Dashboard</span>
+          <span className="eyebrow">
+            <span className="live-dot" aria-hidden="true" />
+            Shipment Telemetry
+          </span>
           <h1 className="page-title">My Parcels</h1>
           <p className="page-subtitle">
-            Monitor active shipments, filter by delivery stage, or cancel booked parcels.
+            Monitor active airway bills, filter delivery stages, or cancel booked shipments.
           </p>
         </div>
 
         <div className="filter-bar">
-          <label htmlFor="statusFilter" style={{ fontSize: '0.86rem', fontWeight: 700 }}>
-            Filter Status:
+          <label htmlFor="statusFilter" style={{ fontSize: '0.84rem', fontWeight: 700, color: 'var(--ink-secondary)' }}>
+            Status Filter:
           </label>
           <select
             id="statusFilter"
@@ -142,7 +145,11 @@ export default function MyParcelsPage() {
               <span className="stat-label">Total Parcels</span>
               <span className="stat-value">{parcels.length}</span>
             </div>
-            <span className="stat-icon" style={{ background: '#eff6ff', color: '#2563eb' }} aria-hidden="true">
+            <span
+              className="stat-icon"
+              style={{ background: 'rgba(59,130,246,0.16)', color: '#60a5fa' }}
+              aria-hidden="true"
+            >
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
                 <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
                 <path d="m3.3 7 8.7 5 8.7-5M12 22V12" />
@@ -152,11 +159,15 @@ export default function MyParcelsPage() {
           <div className="stat-card">
             <div>
               <span className="stat-label">Active Shipments</span>
-              <span className="stat-value" style={{ color: 'var(--primary)' }}>
+              <span className="stat-value" style={{ color: '#38bdf8' }}>
                 {activeCount}
               </span>
             </div>
-            <span className="stat-icon" style={{ background: '#ffedd5', color: '#c2410c' }} aria-hidden="true">
+            <span
+              className="stat-icon"
+              style={{ background: 'rgba(249,115,22,0.16)', color: '#fb923c' }}
+              aria-hidden="true"
+            >
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
                 <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" />
                 <path d="M15 18H9" />
@@ -169,11 +180,15 @@ export default function MyParcelsPage() {
           <div className="stat-card">
             <div>
               <span className="stat-label">Delivered</span>
-              <span className="stat-value" style={{ color: 'var(--success)' }}>
+              <span className="stat-value" style={{ color: '#4ade80' }}>
                 {deliveredCount}
               </span>
             </div>
-            <span className="stat-icon" style={{ background: '#dcfce7', color: '#15803d' }} aria-hidden="true">
+            <span
+              className="stat-icon"
+              style={{ background: 'rgba(34,197,94,0.16)', color: '#4ade80' }}
+              aria-hidden="true"
+            >
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
                 <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
                 <path d="m9 11 3 3L22 4" />
@@ -183,9 +198,15 @@ export default function MyParcelsPage() {
           <div className="stat-card">
             <div>
               <span className="stat-label">Total Spend</span>
-              <span className="stat-value mono">₹{totalSpend}</span>
+              <span className="stat-value mono" style={{ color: '#c4b5fd' }}>
+                ₹{totalSpend}
+              </span>
             </div>
-            <span className="stat-icon" style={{ background: '#f3e8ff', color: '#7e22ce' }} aria-hidden="true">
+            <span
+              className="stat-icon"
+              style={{ background: 'rgba(168,85,247,0.18)', color: '#c084fc' }}
+              aria-hidden="true"
+            >
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
                 <path d="M6 3h12M6 8h12M6 13l8.5 8M6 13h3a4 4 0 0 0 0-8" />
               </svg>
@@ -208,19 +229,19 @@ export default function MyParcelsPage() {
       ) : filteredParcels.length === 0 ? (
         <div className="card empty-state">
           <svg
-            width="56"
-            height="56"
+            width="64"
+            height="64"
             viewBox="0 0 24 24"
             fill="none"
-            stroke="#94a3b8"
-            strokeWidth="1.6"
-            style={{ marginBottom: '0.75rem' }}
+            stroke="#38bdf8"
+            strokeWidth="1.5"
+            style={{ marginBottom: '0.85rem', opacity: 0.85 }}
             aria-hidden="true"
           >
             <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
             <path d="m3.3 7 8.7 5 8.7-5M12 22V12" />
           </svg>
-          <h2 style={{ marginTop: 0, fontSize: '1.15rem', color: 'var(--ink)' }}>
+          <h2 style={{ marginTop: 0, fontSize: '1.25rem', color: 'var(--ink)' }}>
             No parcels found
           </h2>
           <p>
@@ -228,8 +249,8 @@ export default function MyParcelsPage() {
               ? 'You have not booked any parcels yet.'
               : `No parcels currently match status "${statusFilter}".`}
           </p>
-          <Link to="/book" className="btn btn-primary" style={{ marginTop: '0.5rem' }}>
-            Book Your First Parcel
+          <Link to="/book" className="btn btn-primary" style={{ marginTop: '0.6rem' }}>
+            Book Your First Parcel →
           </Link>
         </div>
       ) : (

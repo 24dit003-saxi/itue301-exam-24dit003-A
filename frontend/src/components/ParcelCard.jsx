@@ -1,36 +1,36 @@
 const STATUS_COLOR_MAP = {
   booked: {
-    bg: '#dbeafe',
-    text: '#1d4ed8',
-    border: '#93c5fd',
+    bg: 'rgba(59, 130, 246, 0.16)',
+    text: '#93c5fd',
+    border: 'rgba(59, 130, 246, 0.45)',
     label: 'Booked',
     step: 1,
   },
   'in-transit': {
-    bg: '#ffedd5',
-    text: '#c2410c',
-    border: '#fdba74',
+    bg: 'rgba(249, 115, 22, 0.16)',
+    text: '#fdba74',
+    border: 'rgba(249, 115, 22, 0.45)',
     label: 'In Transit',
     step: 2,
   },
   'out-for-delivery': {
-    bg: '#f3e8ff',
-    text: '#7e22ce',
-    border: '#d8b4fe',
+    bg: 'rgba(168, 85, 247, 0.18)',
+    text: '#d8b4fe',
+    border: 'rgba(168, 85, 247, 0.45)',
     label: 'Out for Delivery',
     step: 3,
   },
   delivered: {
-    bg: '#dcfce7',
-    text: '#15803d',
-    border: '#86efac',
+    bg: 'rgba(34, 197, 94, 0.16)',
+    text: '#86efac',
+    border: 'rgba(34, 197, 94, 0.45)',
     label: 'Delivered',
     step: 4,
   },
   cancelled: {
-    bg: '#f1f5f9',
-    text: '#475569',
-    border: '#cbd5e1',
+    bg: 'rgba(148, 163, 184, 0.14)',
+    text: '#cbd5e1',
+    border: 'rgba(148, 163, 184, 0.35)',
     label: 'Cancelled',
     step: 0,
   },
@@ -100,7 +100,7 @@ export default function ParcelCard({
         </div>
         <div>
           <span className="meta-label">Weight</span>
-          <span className="meta-value">{weightKg} kg</span>
+          <span className="meta-value mono">{weightKg} kg</span>
         </div>
         <div>
           <span className="meta-label">Service Tier</span>

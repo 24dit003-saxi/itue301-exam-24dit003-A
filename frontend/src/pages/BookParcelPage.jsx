@@ -102,14 +102,17 @@ export default function BookParcelPage() {
     <section>
       <div className="page-header">
         <div>
-          <span className="eyebrow">New Dispatch</span>
+          <span className="eyebrow">
+            <span className="live-dot" aria-hidden="true" />
+            New Shipment Dispatch
+          </span>
           <h1 className="page-title">Book a Parcel</h1>
           <p className="page-subtitle">
             Select an operational hub, set weight & priority tier, and review live fare calculation.
           </p>
         </div>
         <Link to="/my-parcels" className="btn btn-outline">
-          View My Parcels
+          View My Parcels →
         </Link>
       </div>
 
@@ -207,7 +210,12 @@ export default function BookParcelPage() {
                     onChange={(e) => setServiceType(e.target.value)}
                   />
                   <div>
-                    <div style={{ fontWeight: 700, fontSize: '0.92rem' }}>Standard</div>
+                    <div style={{ fontWeight: 700, fontSize: '0.94rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" strokeWidth="2.2">
+                        <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
+                      </svg>
+                      Standard
+                    </div>
                     <div style={{ fontSize: '0.78rem', color: 'var(--ink-muted)' }}>
                       1.0× base rate
                     </div>
@@ -223,7 +231,12 @@ export default function BookParcelPage() {
                     onChange={(e) => setServiceType(e.target.value)}
                   />
                   <div>
-                    <div style={{ fontWeight: 700, fontSize: '0.92rem' }}>Express Priority</div>
+                    <div style={{ fontWeight: 700, fontSize: '0.94rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="#fbbf24">
+                        <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" />
+                      </svg>
+                      Express Priority
+                    </div>
                     <div style={{ fontSize: '0.78rem', color: 'var(--ink-muted)' }}>
                       1.5× priority rate
                     </div>
@@ -234,10 +247,10 @@ export default function BookParcelPage() {
 
             <div className="estimate-box" aria-live="polite">
               <div>
-                <div style={{ fontWeight: 800, fontSize: '0.96rem' }}>
+                <div style={{ fontWeight: 800, fontSize: '0.98rem' }}>
                   Estimated charge: ₹{estimatedCharge}
                 </div>
-                <div style={{ fontSize: '0.78rem', color: 'var(--ink-muted)' }}>
+                <div style={{ fontSize: '0.78rem', color: 'var(--ink-secondary)' }}>
                   (₹50 + ₹20 × {hasValidWeight ? numericWeight : 0} kg)
                   {serviceType === 'express' ? ' × 1.5' : ''}
                 </div>
@@ -246,38 +259,39 @@ export default function BookParcelPage() {
             </div>
 
             <button type="submit" className="btn btn-primary" disabled={submitting || hubsLoading}>
-              {submitting ? 'Booking Parcel...' : 'Confirm & Book Parcel'}
+              {submitting ? 'Dispatching Parcel...' : 'Confirm & Book Parcel →'}
             </button>
           </form>
         </div>
 
         <aside className="card receipt-card">
-          <span className="eyebrow" style={{ color: '#7dd3fc' }}>
-            Live Fare Summary
-          </span>
-          <h2 style={{ marginTop: 0, marginBottom: '0.9rem', fontSize: '1.2rem' }}>
+          <span className="eyebrow">Live Airway Telemetry</span>
+          <h2 style={{ marginTop: 0, marginBottom: '1rem', fontSize: '1.25rem' }}>
             Dispatch Preview
           </h2>
 
           <div className="route-preview-box" aria-hidden="true">
-            <svg viewBox="0 0 300 68" width="100%" height="68" fill="none">
+            <svg viewBox="0 0 320 92" width="100%" height="92" fill="none">
               <path
-                d="M26 42 Q 150 6 274 42"
+                d="M28 60 Q 160 10 292 60"
                 stroke={serviceType === 'express' ? '#fbbf24' : '#38bdf8'}
-                strokeWidth="2.5"
-                strokeDasharray="5 5"
+                strokeWidth="2.8"
+                strokeDasharray="6 6"
                 className="dash-animate"
               />
-              <circle cx="26" cy="42" r="6" fill="#38bdf8" />
-              <circle cx="274" cy="42" r="6" fill="#4ade80" />
-              <g transform="translate(136, 12)">
-                <rect x="0" y="0" width="28" height="18" rx="4" fill={serviceType === 'express' ? '#f59e0b' : '#2563eb'} />
-                <path d="M5 9h18M18 5l5 4-5 4" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+              <circle cx="28" cy="60" r="6" fill="#38bdf8" />
+              <circle cx="28" cy="60" r="12" stroke="#38bdf8" strokeOpacity="0.3" strokeWidth="2" />
+              <circle cx="292" cy="60" r="6" fill="#4ade80" />
+              <circle cx="292" cy="60" r="12" stroke="#4ade80" strokeOpacity="0.3" strokeWidth="2" />
+              <g transform="translate(142, 16)">
+                <polygon points="18,0 36,9 18,18 0,9" fill={serviceType === 'express' ? '#fbbf24' : '#38bdf8'} />
+                <polygon points="0,9 18,18 18,34 0,25" fill="#1d4ed8" />
+                <polygon points="36,9 18,18 18,34 36,25" fill="#312e81" />
               </g>
-              <text x="8" y="62" fill="#cbd5e1" fontSize="9.5" fontWeight="700">
+              <text x="12" y="84" fill="#bae6fd" fontSize="9.5" fontFamily="JetBrains Mono, monospace" fontWeight="700">
                 {(selectedHub?.city || 'ORIGIN').toUpperCase().slice(0, 12)}
               </text>
-              <text x="292" y="62" textAnchor="end" fill="#bbf7d0" fontSize="9.5" fontWeight="700">
+              <text x="308" y="84" textAnchor="end" fill="#bbf7d0" fontSize="9.5" fontFamily="JetBrains Mono, monospace" fontWeight="700">
                 {(destinationCity.trim() || 'DESTINATION').toUpperCase().slice(0, 12)}
               </text>
             </svg>
@@ -305,14 +319,14 @@ export default function BookParcelPage() {
           </div>
 
           <div className="receipt-total">
-            <span style={{ color: '#94a3b8', fontWeight: 700 }}>Estimated Total</span>
-            <span className="mono" style={{ fontSize: '1.65rem', fontWeight: 700, color: '#38bdf8' }}>
+            <span style={{ color: 'var(--ink-muted)', fontWeight: 700 }}>Estimated Total</span>
+            <span className="mono" style={{ fontSize: '1.7rem', fontWeight: 700, color: '#22d3ee' }}>
               ₹{estimatedCharge}
             </span>
           </div>
 
-          <p style={{ fontSize: '0.78rem', color: '#94a3b8', marginTop: '1.1rem', marginBottom: 0 }}>
-            Final charge and unique tracking ID are computed authoritatively on the server upon
+          <p style={{ fontSize: '0.78rem', color: 'var(--ink-muted)', marginTop: '1.1rem', marginBottom: 0 }}>
+            Final fare and unique tracking ID are computed authoritatively by the Express server on
             booking.
           </p>
         </aside>

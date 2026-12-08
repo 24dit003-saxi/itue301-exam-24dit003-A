@@ -64,73 +64,114 @@ export default function LoginPage() {
       <div className="hero-showcase">
         <div>
           <span className="hero-badge">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4">
-              <path d="M12 2L2 7l10 5 10-5-10-5z" />
-              <path d="M2 17l10 5 10-5" />
-              <path d="M2 12l10 5 10-5" />
-            </svg>
-            SwiftParcel Regional Logistics Platform
+            <span className="live-dot" aria-hidden="true" />
+            SWIFTPARCEL OS · LIVE TELEMETRY
           </span>
 
-          <h1 className="hero-title">Ship smarter, track every hub in real time.</h1>
+          <h1 className="hero-title">
+            Courier logistics, <span className="hero-gradient-text">re-engineered</span> for speed.
+          </h1>
           <p className="hero-copy">
-            Instant courier booking with live fare estimation, protected customer portals, and
-            role-verified delivery agent status updates.
+            Book shipments across operational regional hubs, compute live express fares, and track
+            every transit checkpoint in real time.
           </p>
         </div>
 
-        <div className="hero-route-graphic" aria-hidden="true">
-          <svg viewBox="0 0 380 86" width="100%" height="86" fill="none">
+        <div className="hero-visual-stage" aria-hidden="true">
+          <svg viewBox="0 0 460 175" width="100%" height="175" fill="none">
+            <defs>
+              <linearGradient id="isoTop" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stopColor="#38bdf8" />
+                <stop offset="100%" stopColor="#818cf8" />
+              </linearGradient>
+              <linearGradient id="isoLeft" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#1d4ed8" />
+                <stop offset="100%" stopColor="#1e1b4b" />
+              </linearGradient>
+              <linearGradient id="isoRight" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#312e81" />
+                <stop offset="100%" stopColor="#0f172a" />
+              </linearGradient>
+              <linearGradient id="arcGrad" x1="40" y1="125" x2="420" y2="125" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#22d3ee" />
+                <stop offset="50%" stopColor="#fbbf24" />
+                <stop offset="100%" stopColor="#4ade80" />
+              </linearGradient>
+            </defs>
+
+            {/* Subtle grid rings */}
+            <ellipse cx="230" cy="116" rx="180" ry="42" stroke="rgba(148,163,184,0.14)" strokeWidth="1" />
+            <ellipse cx="230" cy="116" rx="115" ry="26" stroke="rgba(56,189,248,0.18)" strokeWidth="1" />
+
+            {/* Route arc */}
             <path
-              d="M28 58 C 110 12, 260 12, 352 58"
-              stroke="url(#routeGrad)"
-              strokeWidth="3"
+              d="M48 124 C 125 32, 335 32, 412 124"
+              stroke="url(#arcGrad)"
+              strokeWidth="2.8"
               strokeDasharray="6 6"
               className="dash-animate"
             />
-            <defs>
-              <linearGradient id="routeGrad" x1="28" y1="58" x2="352" y2="58" gradientUnits="userSpaceOnUse">
-                <stop stopColor="#38bdf8" />
-                <stop offset="1" stopColor="#818cf8" />
-              </linearGradient>
-            </defs>
-            <circle cx="28" cy="58" r="8" fill="#38bdf8" />
-            <circle cx="28" cy="58" r="14" stroke="#38bdf8" strokeOpacity="0.35" strokeWidth="2" />
-            <circle cx="190" cy="24" r="7" fill="#fbbf24" />
-            <circle cx="352" cy="58" r="8" fill="#4ade80" />
-            <circle cx="352" cy="58" r="14" stroke="#4ade80" strokeOpacity="0.35" strokeWidth="2" />
-            <text x="12" y="80" fill="#cbd5e1" fontSize="10" fontWeight="700">ORIGIN HUB</text>
-            <text x="160" y="13" fill="#fde68a" fontSize="10" fontWeight="700">IN-TRANSIT</text>
-            <text x="312" y="80" fill="#bbf7d0" fontSize="10" fontWeight="700">DELIVERED</text>
+
+            {/* Isometric 3D Parcel Cube at Center */}
+            <g transform="translate(185, 22)">
+              <polygon points="45,0 90,24 45,48 0,24" fill="url(#isoTop)" />
+              <polygon points="0,24 45,48 45,96 0,72" fill="url(#isoLeft)" />
+              <polygon points="90,24 45,48 45,96 90,72" fill="url(#isoRight)" />
+              {/* Ribbon tape */}
+              <polygon points="36,5 54,14 27,29 9,19" fill="rgba(255,255,255,0.28)" />
+              <polygon points="18,33 27,38 27,68 18,63" fill="rgba(255,255,255,0.2)" />
+            </g>
+
+            {/* Hub Nodes */}
+            <circle cx="48" cy="124" r="7" fill="#22d3ee" />
+            <circle cx="48" cy="124" r="14" stroke="#22d3ee" strokeOpacity="0.35" strokeWidth="2" />
+            <text x="20" y="154" fill="#bae6fd" fontSize="10" fontFamily="JetBrains Mono, monospace" fontWeight="700">
+              HUB: AMD
+            </text>
+
+            <circle cx="230" cy="54" r="5" fill="#fbbf24" />
+            <rect x="190" y="128" width="80" height="22" rx="11" fill="rgba(251,191,36,0.15)" stroke="rgba(251,191,36,0.45)" />
+            <text x="230" y="142" textAnchor="middle" fill="#fde68a" fontSize="9.5" fontFamily="JetBrains Mono, monospace" fontWeight="700">
+              EXPRESS 1.5X
+            </text>
+
+            <circle cx="412" cy="124" r="7" fill="#4ade80" />
+            <circle cx="412" cy="124" r="14" stroke="#4ade80" strokeOpacity="0.35" strokeWidth="2" />
+            <text x="368" y="154" fill="#bbf7d0" fontSize="10" fontFamily="JetBrains Mono, monospace" fontWeight="700">
+              DELIVERED
+            </text>
           </svg>
         </div>
 
         <div className="hero-metrics">
           <div className="hero-metric">
-            <strong>60s TTL</strong>
-            <span>Cached Hub Queries</span>
+            <strong>60s Cache</strong>
+            <span>In-Memory Hub Reads</span>
           </div>
           <div className="hero-metric">
-            <strong>1.5x</strong>
-            <span>Express Priority Tier</span>
+            <strong>Async SMS</strong>
+            <span>EventEmitter Queue</span>
           </div>
           <div className="hero-metric">
             <strong>JWT + RBAC</strong>
-            <span>Role-Verified API</span>
+            <span>Protected Pipelines</span>
           </div>
         </div>
       </div>
 
       <div className="card card-elevated" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-        <div style={{ marginBottom: '1.15rem' }}>
-          <span className="eyebrow">Account Portal</span>
-          <h2 className="page-title" style={{ fontSize: '1.55rem' }}>
-            {mode === 'login' ? 'Sign in to continue' : 'Create customer account'}
+        <div style={{ marginBottom: '1.2rem' }}>
+          <span className="eyebrow">
+            <span className="live-dot" aria-hidden="true" />
+            Access Console
+          </span>
+          <h2 className="page-title" style={{ fontSize: '1.65rem' }}>
+            {mode === 'login' ? 'Sign in to SwiftParcel' : 'Create customer account'}
           </h2>
           <p className="page-subtitle">
             {mode === 'login'
-              ? 'Access your bookings, live tracking, or agent operations.'
-              : 'Register in seconds to book and track your shipments.'}
+              ? 'Authenticate to book shipments, cancel parcels, or manage hubs.'
+              : 'Register for instant courier booking and real-time parcel tracking.'}
           </p>
         </div>
 
@@ -220,7 +261,7 @@ export default function LoginPage() {
           )}
 
           <button type="submit" className="btn btn-primary" disabled={loading}>
-            {loading ? 'Authenticating...' : mode === 'login' ? 'Sign In' : 'Create Account'}
+            {loading ? 'Authenticating...' : mode === 'login' ? 'Sign In →' : 'Create Account →'}
           </button>
         </form>
 
