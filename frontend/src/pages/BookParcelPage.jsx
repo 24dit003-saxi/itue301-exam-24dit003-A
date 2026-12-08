@@ -273,26 +273,54 @@ export default function BookParcelPage() {
           <div className="route-preview-box" aria-hidden="true">
             <svg viewBox="0 0 320 92" width="100%" height="92" fill="none">
               <path
-                d="M28 60 Q 160 10 292 60"
-                stroke={serviceType === 'express' ? '#fbbf24' : '#38bdf8'}
-                strokeWidth="2.8"
+                d="M28 60 L105 32 L215 44 L292 60"
+                stroke="#dcff3a"
+                strokeWidth="3"
+                strokeLinecap="round"
+                strokeLinejoin="round"
                 strokeDasharray="6 6"
                 className="dash-animate"
               />
-              <circle cx="28" cy="60" r="6" fill="#38bdf8" />
-              <circle cx="292" cy="60" r="6" fill="#4ade80" />
+              <circle cx="28" cy="60" r="6" fill="#dcff3a" />
+              <circle cx="292" cy="60" r="6" fill="#dcff3a" />
               <g transform="translate(142, 16)">
-                <polygon points="18,0 36,9 18,18 0,9" fill={serviceType === 'express' ? '#fbbf24' : '#60a5fa'} />
-                <polygon points="0,9 18,18 18,34 0,25" fill="#2563eb" />
-                <polygon points="36,9 18,18 18,34 36,25" fill="#1e40af" />
+                <polygon points="18,0 36,9 18,18 0,9" fill="#eec995" />
+                <polygon points="0,9 18,18 18,34 0,25" fill="#d9aa6e" />
+                <polygon points="36,9 18,18 18,34 36,25" fill="#c79558" />
+                <polygon points="21,3 29,6 24,8 16,5" fill="#dcff3a" />
               </g>
-              <text x="12" y="84" fill="#bae6fd" fontSize="9.5" fontFamily="JetBrains Mono, monospace" fontWeight="700">
+              <text x="12" y="84" fill="#dcff3a" fontSize="9.5" fontFamily="JetBrains Mono, monospace" fontWeight="700">
                 {(selectedHub?.city || 'ORIGIN').toUpperCase().slice(0, 12)}
               </text>
-              <text x="308" y="84" textAnchor="end" fill="#bbf7d0" fontSize="9.5" fontFamily="JetBrains Mono, monospace" fontWeight="700">
+              <text x="308" y="84" textAnchor="end" fill="#ffffff" fontSize="9.5" fontFamily="JetBrains Mono, monospace" fontWeight="700">
                 {(destinationCity.trim() || 'DESTINATION').toUpperCase().slice(0, 12)}
               </text>
             </svg>
+          </div>
+
+          <div className="cream-ticket">
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <div>
+                <div style={{ fontSize: '0.72rem', fontWeight: 700, textTransform: 'uppercase', opacity: 0.7 }}>
+                  Estimated Dispatch Fare
+                </div>
+                <div className="mono" style={{ fontSize: '1.65rem', fontWeight: 800, color: '#0e2968' }}>
+                  ₹{estimatedCharge}
+                </div>
+              </div>
+              <span
+                style={{
+                  background: '#091534',
+                  color: '#dcff3a',
+                  padding: '0.32rem 0.7rem',
+                  borderRadius: '999px',
+                  fontSize: '0.74rem',
+                  fontWeight: 800,
+                }}
+              >
+                {serviceType === 'express' ? '1.5× EXPRESS' : 'STANDARD'}
+              </span>
+            </div>
           </div>
 
           <div className="receipt-row">

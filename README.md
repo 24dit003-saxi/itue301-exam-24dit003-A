@@ -55,7 +55,7 @@ Measured via `npm run build` (`vite build`) before and after switching `AgentPan
 | Build Variant | Main JS Bundle (`index-*.js`) | Main JS Gzip | Separate Lazy Chunk |
 | --- | --- | --- | --- |
 | Before lazy loading (static import) | `283.10 kB` | `88.89 kB` | None |
-| After lazy loading (`React.lazy` + `Suspense`) | `290.77 kB` | `90.94 kB` | `AgentPanel-DhXlH1Iw.js` (`4.08 kB`, gzip `1.66 kB`) |
+| After lazy loading (`React.lazy` + `Suspense`) | `292.46 kB` | `91.37 kB` | `AgentPanel-CYpgnMLD.js` (`4.13 kB`, gzip `1.69 kB`) |
 
 ---
 

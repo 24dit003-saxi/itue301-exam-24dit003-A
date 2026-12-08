@@ -145,7 +145,7 @@ export default function MyParcelsPage() {
               <span className="stat-label">Total Parcels</span>
               <span className="stat-value">{parcels.length}</span>
             </div>
-            <span className="stat-icon" style={{ background: '#dbeafe', color: '#2563eb' }} aria-hidden="true">
+            <span className="stat-icon" style={{ background: 'rgba(220,255,58,0.16)', color: '#dcff3a' }} aria-hidden="true">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3">
                 <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
                 <path d="m3.3 7 8.7 5 8.7-5M12 22V12" />
@@ -155,11 +155,11 @@ export default function MyParcelsPage() {
           <div className="stat-card">
             <div>
               <span className="stat-label">On The Way</span>
-              <span className="stat-value" style={{ color: '#ea580c' }}>
+              <span className="stat-value" style={{ color: '#fdba74' }}>
                 {activeCount}
               </span>
             </div>
-            <span className="stat-icon" style={{ background: '#ffedd5', color: '#ea580c' }} aria-hidden="true">
+            <span className="stat-icon" style={{ background: 'rgba(249,115,22,0.18)', color: '#fdba74' }} aria-hidden="true">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3">
                 <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" />
                 <path d="M15 18H9" />
@@ -172,11 +172,11 @@ export default function MyParcelsPage() {
           <div className="stat-card">
             <div>
               <span className="stat-label">Delivered</span>
-              <span className="stat-value" style={{ color: '#16a34a' }}>
+              <span className="stat-value" style={{ color: '#86efac' }}>
                 {deliveredCount}
               </span>
             </div>
-            <span className="stat-icon" style={{ background: '#dcfce7', color: '#16a34a' }} aria-hidden="true">
+            <span className="stat-icon" style={{ background: 'rgba(34,197,94,0.18)', color: '#86efac' }} aria-hidden="true">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3">
                 <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
                 <path d="m9 11 3 3L22 4" />
@@ -186,11 +186,11 @@ export default function MyParcelsPage() {
           <div className="stat-card">
             <div>
               <span className="stat-label">Total Spend</span>
-              <span className="stat-value" style={{ color: '#7e22ce' }}>
+              <span className="stat-value" style={{ color: '#dcff3a' }}>
                 ₹{totalSpend}
               </span>
             </div>
-            <span className="stat-icon" style={{ background: '#f3e8ff', color: '#7e22ce' }} aria-hidden="true">
+            <span className="stat-icon" style={{ background: 'rgba(147,197,253,0.16)', color: '#93c5fd' }} aria-hidden="true">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3">
                 <path d="M6 3h12M6 8h12M6 13l8.5 8M6 13h3a4 4 0 0 0 0-8" />
               </svg>

@@ -63,61 +63,75 @@ export default function LoginPage() {
     <section className="auth-split">
       <div className="hero-showcase">
         <div>
-          <span className="hero-badge">SWIFTPARCEL LOGISTICS PLATFORM</span>
+          <span className="hero-badge">
+            <span className="live-dot" aria-hidden="true" />
+            SWIFTPARCEL REGIONAL NETWORK
+          </span>
 
           <h1 className="hero-title">
-            Reliable courier booking & <span className="hero-gradient-text">real-time</span> hub tracking.
+            Good parcels are <span className="hero-gradient-text">on their way.</span>
           </h1>
           <p className="hero-copy">
-            Book shipments across operational regional hubs, view transparent pricing before
-            dispatch, and track every transit milestone seamlessly.
+            Book shipments across operational hubs, preview transparent fares, and track every
+            delivery checkpoint in real time.
           </p>
         </div>
 
+        {/* Parcel-Club Inspired Kraft Parcel + Volt-Lime Map Illustration */}
         <div className="hero-visual-stage" aria-hidden="true">
-          <svg viewBox="0 0 440 130" width="100%" height="130" fill="none">
-            <defs>
-              <linearGradient id="proRoute" x1="36" y1="90" x2="404" y2="90" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#38bdf8" />
-                <stop offset="50%" stopColor="#60a5fa" />
-                <stop offset="100%" stopColor="#4ade80" />
-              </linearGradient>
-            </defs>
+          <svg viewBox="0 0 460 175" width="100%" height="175" fill="none">
+            {/* Subtle Map Grid Lines */}
+            <path d="M0 44 H460 M0 88 H460 M0 132 H460 M92 0 V175 M184 0 V175 M276 0 V175 M368 0 V175" stroke="rgba(147,197,253,0.09)" strokeWidth="1" />
 
+            {/* Volt Lime Zigzag Delivery Path (Left Map Card style) */}
             <path
-              d="M36 90 C 125 22, 315 22, 404 90"
-              stroke="url(#proRoute)"
-              strokeWidth="2.8"
-              strokeDasharray="6 6"
+              d="M36 128 L96 86 L152 104 L214 54"
+              stroke="#dcff3a"
+              strokeWidth="3.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeDasharray="7 6"
               className="dash-animate"
             />
+            <circle cx="36" cy="128" r="7" fill="#dcff3a" />
+            <circle cx="36" cy="128" r="13" stroke="#dcff3a" strokeOpacity="0.35" strokeWidth="2" />
 
-            {/* Minimalist Isometric Parcel Box */}
-            <g transform="translate(192, 16)">
-              <polygon points="28,0 56,14 28,28 0,14" fill="#60a5fa" />
-              <polygon points="0,14 28,28 28,58 0,44" fill="#2563eb" />
-              <polygon points="56,14 28,28 28,58 56,44" fill="#1e40af" />
-              <polygon points="21,4 35,11 17,20 3,13" fill="rgba(255,255,255,0.28)" />
+            {/* Kraft Cardboard Box with Neon Volt Label (Centerpiece) */}
+            <g transform="translate(230, 22)">
+              <polygon points="62,0 130,22 68,46 0,24" fill="#eec995" stroke="#b98b4e" strokeWidth="1.4" />
+              <polygon points="0,24 68,46 68,112 0,90" fill="#d9aa6e" stroke="#a67942" strokeWidth="1.4" />
+              <polygon points="68,46 130,22 130,88 68,112" fill="#c79558" stroke="#996d38" strokeWidth="1.4" />
+              {/* Volt-Lime Sticker */}
+              <polygon points="84,8 108,16 92,22 68,14" fill="#dcff3a" />
+              {/* Brand Stamp */}
+              <text x="16" y="72" transform="skewY(18)" fill="#0e2968" fontFamily="Outfit, sans-serif" fontWeight="800" fontSize="13">
+                SWIFTPARCEL
+              </text>
+              {/* Action Sparks */}
+              <line x1="-18" y1="32" x2="-6" y2="38" stroke="#dcff3a" strokeWidth="3" strokeLinecap="round" />
+              <line x1="-22" y1="52" x2="-8" y2="52" stroke="#dcff3a" strokeWidth="3" strokeLinecap="round" />
+              <line x1="-16" y1="70" x2="-5" y2="64" stroke="#dcff3a" strokeWidth="3" strokeLinecap="round" />
             </g>
 
-            <circle cx="36" cy="90" r="6" fill="#38bdf8" />
-            <circle cx="36" cy="90" r="12" stroke="#38bdf8" strokeOpacity="0.3" strokeWidth="2" />
-            <text x="16" y="118" fill="#bae6fd" fontSize="9.5" fontFamily="JetBrains Mono, monospace" fontWeight="700">
-              ORIGIN HUB
-            </text>
-
-            <circle cx="404" cy="90" r="6" fill="#4ade80" />
-            <circle cx="404" cy="90" r="12" stroke="#4ade80" strokeOpacity="0.3" strokeWidth="2" />
-            <text x="352" y="118" fill="#bbf7d0" fontSize="9.5" fontFamily="JetBrains Mono, monospace" fontWeight="700">
-              DELIVERED
-            </text>
+            {/* Cream Pickup Code Mini Card (Right) */}
+            <g transform="translate(375, 22)">
+              <rect x="0" y="0" width="72" height="86" rx="10" fill="#fff8e6" stroke="#dcff3a" strokeWidth="2" />
+              <rect x="14" y="12" width="44" height="44" rx="4" fill="#091534" fillOpacity="0.08" stroke="#091534" strokeWidth="1.5" />
+              <rect x="20" y="18" width="12" height="12" fill="#0e2968" />
+              <rect x="40" y="18" width="12" height="12" fill="#0e2968" />
+              <rect x="20" y="38" width="12" height="12" fill="#0e2968" />
+              <rect x="38" y="36" width="14" height="14" fill="#0e2968" />
+              <text x="36" y="74" textAnchor="middle" fill="#091534" fontFamily="JetBrains Mono, monospace" fontWeight="700" fontSize="11">
+                SP-7K3
+              </text>
+            </g>
           </svg>
         </div>
 
         <div className="hero-metrics">
           <div className="hero-metric">
-            <strong>60s TTL</strong>
-            <span>Cached Hub Queries</span>
+            <strong>60s Cache</strong>
+            <span>In-Memory Hub Reads</span>
           </div>
           <div className="hero-metric">
             <strong>1.5× Tier</strong>
@@ -125,7 +139,7 @@ export default function LoginPage() {
           </div>
           <div className="hero-metric">
             <strong>JWT + RBAC</strong>
-            <span>Role-Verified API</span>
+            <span>Protected API</span>
           </div>
         </div>
       </div>
@@ -136,13 +150,13 @@ export default function LoginPage() {
             <span className="live-dot" aria-hidden="true" />
             Account Portal
           </span>
-          <h2 className="page-title" style={{ fontSize: '1.6rem' }}>
+          <h2 className="page-title" style={{ fontSize: '1.65rem' }}>
             {mode === 'login' ? 'Sign in to SwiftParcel' : 'Create customer account'}
           </h2>
           <p className="page-subtitle">
             {mode === 'login'
               ? 'Access parcel booking, shipment tracking, or agent tools.'
-              : 'Register to book shipments and track deliveries online.'}
+              : 'Register to book shipments and track deliveries live.'}
           </p>
         </div>
 
@@ -232,7 +246,7 @@ export default function LoginPage() {
           )}
 
           <button type="submit" className="btn btn-primary" disabled={loading}>
-            {loading ? 'Signing in...' : mode === 'login' ? 'Sign In' : 'Create Account'}
+            {loading ? 'Signing in...' : mode === 'login' ? 'Sign In →' : 'Create Account →'}
           </button>
         </form>
 

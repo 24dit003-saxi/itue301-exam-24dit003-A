@@ -119,7 +119,7 @@ export default function AgentPanel() {
                 <div
                   key={hub._id}
                   className="card"
-                  style={{ padding: '1.15rem', background: '#f8fbff' }}
+                  style={{ padding: '1.15rem', background: '#071330' }}
                 >
                   <div style={{ fontWeight: 700, fontSize: '1.02rem' }}>{hub.name}</div>
                   <div style={{ fontSize: '0.86rem', color: 'var(--ink-muted)', marginBottom: '0.85rem' }}>
@@ -129,9 +129,9 @@ export default function AgentPanel() {
                     <span
                       className="status-pill"
                       style={{
-                        backgroundColor: hub.isOperational ? '#dcfce7' : '#fee2e2',
-                        color: hub.isOperational ? '#15803d' : '#b91c1c',
-                        borderColor: hub.isOperational ? '#86efac' : '#fecaca',
+                        backgroundColor: hub.isOperational ? 'rgba(34, 197, 94, 0.2)' : 'rgba(239, 68, 68, 0.2)',
+                        color: hub.isOperational ? '#86efac' : '#fca5a5',
+                        borderColor: hub.isOperational ? 'rgba(34, 197, 94, 0.45)' : 'rgba(239, 68, 68, 0.45)',
                       }}
                     >
                       <span className="status-dot" aria-hidden="true" />
@@ -166,13 +166,13 @@ export default function AgentPanel() {
                     <div
                       key={parcel._id}
                       className="card"
-                      style={{ padding: '1.15rem', background: '#f8fbff' }}
+                      style={{ padding: '1.15rem', background: '#071330' }}
                     >
                       <div className="tracking-id">{parcel.trackingId}</div>
                       <div style={{ fontSize: '0.88rem', color: 'var(--ink-muted)', margin: '0.35rem 0 0.85rem' }}>
-                        To <strong style={{ color: 'var(--ink)' }}>{parcel.destinationCity}</strong> ·{' '}
+                        To <strong style={{ color: '#ffffff' }}>{parcel.destinationCity}</strong> ·{' '}
                         {parcel.weightKg} kg · Current:{' '}
-                        <strong style={{ color: 'var(--blue)' }}>{parcel.status}</strong>
+                        <strong style={{ color: 'var(--volt)' }}>{parcel.status}</strong>
                       </div>
                       {canAdvance ? (
                         <button
